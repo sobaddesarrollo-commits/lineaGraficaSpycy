@@ -4,7 +4,7 @@
 <footer class="site-footer">
 	<div class="wrap footer__grid">
 		<div class="footer__brand">
-			<p class="footer__logo"><span class="brand__mark">B14</span> <span class="brand__sub">Tattoo Studio</span></p>
+			<p class="footer__logo"><span class="brand__mark" translate="no">B14</span> <span class="brand__sub">Tattoo Studio</span></p>
 			<p><?php echo esc_html( (string) b14_opt( 'footer_texto' ) ); ?></p>
 			<?php if ( b14_social() ) : ?>
 				<ul class="social" aria-label="Redes sociales">

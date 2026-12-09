@@ -40,6 +40,8 @@ function b14_root_css() {
 	$fonts = b14_fonts();
 	$head  = $fonts[ b14_font_slug( 'fuente_titulos', 'head' ) ];
 	$body  = $fonts[ b14_font_slug( 'fuente_cuerpo', 'body' ) ];
+	$mode  = (string) b14_opt( 'mayusculas' );
+	$mode  = in_array( $mode, array( 'si', 'no', 'titulos' ), true ) ? $mode : 'titulos';
 	$vars  = array(
 		'--c-bg'      => b14_color( 'color_fondo' ),
 		'--c-ink'     => b14_color( 'color_texto' ),
@@ -49,8 +51,10 @@ function b14_root_css() {
 		'--c-accent'  => b14_color( 'color_acento' ),
 		'--f-head'    => $head['stack'],
 		'--f-body'    => $body['stack'],
-		'--upper'     => 'no' === b14_opt( 'mayusculas' ) ? 'none' : 'uppercase',
-		'--track'     => 'no' === b14_opt( 'mayusculas' ) ? '0.01em' : '0.07em',
+		'--upper'     => 'si' === $mode ? 'uppercase' : 'none',
+		'--upper-ui'  => 'no' === $mode ? 'none' : 'uppercase',
+		'--track'     => 'si' === $mode ? '0.07em' : '0.005em',
+		'--track-ui'  => 'no' === $mode ? '0.02em' : '0.08em',
 		'--head-w'    => isset( $head['files'][700] ) ? '700' : '400',
 	);
 	$out = ':root{';

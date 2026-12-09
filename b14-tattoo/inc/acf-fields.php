@@ -196,7 +196,7 @@ add_action( 'acf/init', function () {
 		array( 'tab', 'Tipografía' ),
 		array( 'select', 'fuente_titulos', 'Fuente de títulos', array( 'choices' => $fonts_head ) ),
 		array( 'select', 'fuente_cuerpo', 'Fuente de textos', array( 'choices' => $fonts_body ) ),
-		array( 'select', 'mayusculas', 'Estilo del texto', array( 'choices' => array( 'si' => 'Todo en mayúsculas (como el diseño original)', 'no' => 'Mayúsculas solo en títulos y botones' ) ) ),
+		array( 'select', 'mayusculas', 'Estilo del texto', array( 'choices' => array( 'titulos' => 'Mayúsculas en títulos, menú y botones; textos normales (recomendado, más legible)', 'si' => 'Todo en mayúsculas (como el sitio de referencia)', 'no' => 'Solo títulos en mayúsculas' ) ) ),
 
 		array( 'tab', 'Privacidad y analítica' ),
 		array( 'textarea', 'cookies_texto', 'Texto del aviso de cookies' ),

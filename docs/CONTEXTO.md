@@ -21,3 +21,8 @@ Tema `b14-tattoo`, prefijo `b14_`, ACF **gratis** (sin Repeater/Options Page): p
 5. SMTP real (WP Mail SMTP) y prueba de envío en el hosting.
 6. Revisión con el cliente por secciones y ajustes de diseño/contenido de la página de reserva.
 7. Quitar "Disuadir a los motores de búsqueda" al lanzar.
+
+## Herramientas instaladas (2026-12-09)
+- **claude-webkit** (Hainrixz): sus skills quedaron en `.claude/skills/` (ui-ux-pro-max, seo-audit, web-design-guidelines, humanizer, playwright-cli, deep-research, animación, etc.). No se copiaron su `CLAUDE.md` ni sus permisos (están pensados para landings en Next.js), ni `vercel-deploy` (sube el proyecto a un servicio externo). Uso aquí: revisión contra Web Interface Guidelines y auditoría SEO del tema.
+- **awesome-design-md** (VoltAgent): referencias Nike, Lamborghini, Ferrari y Bugatti en `referencia/design-md/`. Se aplicó a la tipografía y se escribió `DESIGN.md` en la raíz con el sistema de diseño de B14.
+- Cambios derivados: tipografía en dos niveles (títulos de impacto + texto legible en minúsculas; modo "todo en mayúsculas" disponible en Ajustes), escala `--fs-*`, `color-scheme`, `scroll-padding` bajo el header fijo, `touch-action`, `text-wrap`, esquema FAQPage, `lang="es-EC"`.

@@ -51,7 +51,7 @@ $priv = b14_legal_url( 'privacidad' );
 			</div>
 			<div class="field">
 				<label for="<?php echo $uid; ?>-email">Correo electrónico *</label>
-				<input id="<?php echo $uid; ?>-email" name="email" type="email" required autocomplete="email" maxlength="120">
+				<input id="<?php echo $uid; ?>-email" name="email" type="email" required autocomplete="email" spellcheck="false" maxlength="120">
 			</div>
 
 			<div class="grid grid--2">
@@ -91,7 +91,7 @@ $priv = b14_legal_url( 'privacidad' );
 				</div>
 				<div class="field">
 					<label for="f-fecha">Fecha o época preferida <span class="opt">(opcional)</span></label>
-					<input id="f-fecha" name="fecha" type="text" maxlength="60" placeholder="Ej.: fines de enero, entre semana">
+					<input id="f-fecha" name="fecha" type="text" maxlength="60" placeholder="Ej.: fines de enero, entre semana…">
 				</div>
 			</div>
 			<?php endif; ?>

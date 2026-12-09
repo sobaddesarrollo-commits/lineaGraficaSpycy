@@ -157,9 +157,33 @@ add_action( 'wp_head', function () {
 		if ( $same ) {
 			$ld['sameAs'] = $same;
 		}
+		if ( $logo ) {
+			$ld['image'] = (string) wp_get_attachment_image_url( $logo, 'large' );
+		}
 		echo '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 	}
+
+	// Preguntas frecuentes → datos estructurados FAQPage (páginas Estilos y Reservar cita).
+	if ( is_singular( 'page' ) && $id && ! is_front_page() ) {
+		$faq = b14_pairs( b14_get( 'faq', $id ) );
+		if ( $faq ) {
+			$ents = array();
+			foreach ( $faq as $q ) {
+				if ( $q[0] && $q[1] ) {
+					$ents[] = array( '@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $q[1] ) );
+				}
+			}
+			if ( $ents ) {
+				echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $ents ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+			}
+		}
+	}
 }, 5 );
+
+/* El sitio es solo en español (Ecuador), sin importar el idioma con el que se instaló WordPress. */
+add_filter( 'language_attributes', function ( $out ) {
+	return preg_replace( '/lang="[^"]*"/', 'lang="es-EC"', $out );
+} );
 
 /* Título: "Página — B14 Tattoo Studio". */
 add_filter( 'document_title_separator', function () {

@@ -70,7 +70,7 @@ function b14_defaults() {
 			'color_acento'      => '#d4163c',
 			'fuente_titulos'    => 'anton',
 			'fuente_cuerpo'     => 'inter',
-			'mayusculas'        => 'si',
+			'mayusculas'        => 'titulos',
 			'footer_texto'      => 'Estudio de tatuajes en Quito. Diseño personalizado, material de un solo uso y atención cercana.',
 			'analitica_src'     => '',
 			'cookies_texto'     => 'Usamos solo lo imprescindible para que la web funcione. Con tu permiso, también medimos visitas de forma anónima para mejorarla.',

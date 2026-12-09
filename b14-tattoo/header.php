@@ -20,7 +20,7 @@ $b14_logo = b14_attachment_id( b14_opt( 'logo' ) );
 			<?php if ( $b14_logo ) : ?>
 				<?php echo wp_get_attachment_image( $b14_logo, 'medium', false, array( 'class' => 'brand__logo', 'alt' => $b14_name ) ); // phpcs:ignore ?>
 			<?php else : ?>
-				<span class="brand__mark">B14</span><span class="brand__sub">Tattoo Studio</span>
+				<span class="brand__mark" translate="no">B14</span><span class="brand__sub">Tattoo Studio</span>
 			<?php endif; ?>
 		</a>
 
