@@ -184,6 +184,10 @@ add_action( 'acf/init', function () {
 		array( 'select', 'wa_posicion', 'Posición', array( 'choices' => array( 'derecha' => 'Abajo a la derecha', 'izquierda' => 'Abajo a la izquierda' ) ) ),
 		array( 'text', 'wa_texto', 'Texto junto al botón (aparece en pantallas grandes)' ),
 
+		array( 'tab', 'Estilo visual' ),
+		array( 'message', 'Elige la versión de diseño del sitio. Es el mismo contenido con otra piel. <strong>Datalands</strong> usa lienzo negro puro, tipografía mono para menús y botones en forma de cápsula (ignora los colores de la pestaña Colores).' ),
+		array( 'select', 'diseno', 'Diseño', array( 'choices' => array( 'clasico' => 'Clásico (oscuro con tonos piel y marrón)', 'datalands' => 'Datalands (negro puro, mono y cápsulas, acento magenta)' ) ) ),
+
 		array( 'tab', 'Colores' ),
 		array( 'message', 'Valores del diseño original (oscuro con tonos piel y marrón). Cambia solo si lo necesitas: cuida el contraste del texto.' ),
 		array( 'color', 'color_fondo', 'Fondo principal' ),

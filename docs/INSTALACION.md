@@ -35,3 +35,13 @@ Nunca edites el servidor a mano. Sube el zip nuevo (Apariencia → Temas → Añ
 
 ## 5. Pruebas hechas
 `php -l` y `node --check` sin errores; WordPress 6.x real con ACF; axe-core (WCAG 2.1 AA) 0 violaciones; ~50 KB y 6 peticiones por página sin fotos; formulario con nonce, honeypot, tiempo mínimo, límite por IP y validación en servidor. Informe: `docs/pruebas/`.
+
+## Estilo visual (v1.1.0)
+
+En **Ajustes del Sitio → Estilo visual** hay dos diseños con la misma estructura, menús e información:
+
+- **clasico**: paleta oscura inspirada en gangatattoo (por defecto).
+- **datalands**: fondo negro, UI en Martian Mono, botones píldora, acento magenta único y wordmark gigante «B14» (basado en el DESIGN.md Datalands).
+
+También se puede elegir mayúsculas (`titulos` / `si` / `no`). El skin Datalands se carga solo si está activo (`assets/css/skin-datalands.css` + fuentes Martian Mono).
+Desviaciones de Datalands por accesibilidad: contrastes verificados con axe (0 violaciones), foco visible y `prefers-reduced-motion` respetado.

@@ -1,0 +1,159 @@
+/* =========================================================
+   Piel "Datalands" — misma estructura, otro diseño.
+   Fuente de diseño: referencia/design-md/datalands.DESIGN.md
+   Lienzo negro puro, UI en mono, botones cápsula, un único acento magenta.
+   Ajustes de accesibilidad frente al original: peso 400 (no 200) en etiquetas mono,
+   bordes de botones fantasma a #6b6b6b (≥3:1) y texto secundario #d9d9d9.
+   ========================================================= */
+:root{
+  --c-bg:#000; --c-ink:#fff; --c-surface:#1d1a1a; --c-skin:#000; --c-brown:#fff;
+  --c-accent:#fc74dd; --c-grey:#d9d9d9; --c-line:#6b6b6b; --c-parchment:#f3f3ef; --c-ember:#ff4c33; --c-void-ink:#1d1a1a;
+  --f-mono:'Martian Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --upper:none; --upper-ui:uppercase; --track:-.002em; --track-ui:.1em;
+  --r-pill:96px; --r-card:30px; --r-media:18px;
+  --header-h:64px; --wrap:1440px;
+  --fs-display:clamp(48px,7vw,80px); --fs-h2:clamp(36px,4.6vw,60px); --fs-h3:clamp(22px,2.2vw,35px);
+  --fs-lead:clamp(18px,1.6vw,22px); --fs-body:18px; --fs-label:12px;
+}
+.skin-datalands{font-size:18px;line-height:1.45;letter-spacing:-.002em}
+.skin-datalands .wrap{padding-inline:clamp(20px,3vw,40px)}
+.skin-datalands .section{padding-block:80px}
+
+/* ---- Tipografía: grotesca tensa para leer, mono para el "sistema" ---- */
+.skin-datalands h1,.skin-datalands h2,.skin-datalands h3,.skin-datalands h4{font-family:var(--f-body);font-weight:400;text-transform:none;letter-spacing:-.035em;line-height:1.02}
+.skin-datalands .section__title,.skin-datalands .cta__title,.skin-datalands .style-row__title,.skin-datalands .page-hero__title{letter-spacing:-.04em;line-height:1}
+.skin-datalands .card__title,.skin-datalands .value__t,.skin-datalands .step__t,.skin-datalands .notice h3{letter-spacing:-.02em;line-height:1.1}
+.skin-datalands .eyebrow,.skin-datalands .btn,.skin-datalands .nav__list a,.skin-datalands .chip,.skin-datalands .field label,
+.skin-datalands .footer__h,.skin-datalands .tags li,.skin-datalands .brand__sub,.skin-datalands .brand__mark,.skin-datalands .status,
+.skin-datalands .wa-float,.skin-datalands .ph span,.skin-datalands .value__n,.skin-datalands .timeline__n,.skin-datalands .step__n{font-family:var(--f-mono);font-weight:400;text-transform:uppercase}
+.skin-datalands .eyebrow{font-size:12px;letter-spacing:.1em;color:var(--c-ink)}
+.skin-datalands .eyebrow::before,.skin-datalands .section__head::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c-ember);margin-right:10px;vertical-align:middle}
+/* Etiqueta de sección (punto naranja + mono) */
+.skin-datalands .section__head::before{display:block;width:auto;height:auto;background:none;border-radius:0;margin:0 0 18px;font:400 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c-ink)}
+.skin-datalands .section__head::after{content:none}
+.skin-datalands #estilos .section__head::before,.skin-datalands #lista-estilos::before{content:"● Estilos"}
+.skin-datalands #trabajos .section__head::before{content:"● Trabajos"}
+.skin-datalands #artistas .section__head::before{content:"● Artistas"}
+.skin-datalands #proceso .section__head::before{content:"● Proceso"}
+.skin-datalands #reservar .section__head::before{content:"● Reservar"}
+.skin-datalands #preguntas .section__head::before{content:"● Preguntas"}
+.skin-datalands #opiniones .section__head::before{content:"● Opiniones"}
+.skin-datalands .section__head::before{color:var(--c-ink)}
+.skin-datalands #lista-estilos::before{display:none}
+.skin-datalands .section__lead{color:var(--c-grey);font-size:var(--fs-lead);max-width:52ch}
+
+/* ---- Botones: cápsula; magenta SOLO para la acción principal ---- */
+.skin-datalands .btn{border-radius:var(--r-pill);padding:12px 26px;font-size:12px;letter-spacing:.1em;background:var(--c-accent);color:var(--c-void-ink);border-color:var(--c-accent);transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.skin-datalands .btn:hover{background:var(--c-ink);color:#000;border-color:var(--c-ink)}
+.skin-datalands .btn--ghost,.skin-datalands .btn--dark{background:transparent;color:var(--c-ink);border:1px solid var(--c-line)}
+.skin-datalands .btn--ghost:hover,.skin-datalands .btn--dark:hover{background:var(--c-ink);color:#000;border-color:var(--c-ink)}
+.skin-datalands .section--skin .btn--ghost,.skin-datalands .section--form .btn--ghost{color:var(--c-ink);border-color:var(--c-line)}
+.skin-datalands .btn--sm{padding:10px 22px}
+.skin-datalands :focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
+
+/* ---- Cabecera: barra fina, estado en vivo y cápsula ---- */
+.skin-datalands .site-header{background:rgba(0,0,0,.92);border-bottom:1px solid #1d1a1a}
+.skin-datalands .bar{gap:28px}
+.skin-datalands .brand__mark{font-size:14px;letter-spacing:.1em}
+.skin-datalands .brand__sub{font-size:12px;letter-spacing:.1em}
+.skin-datalands .nav__list a{font-size:12px;letter-spacing:.1em;border-radius:var(--r-pill);padding:8px 16px}
+.skin-datalands .nav__list a:hover,.skin-datalands .nav__list a[aria-current]{background:#1d1a1a}
+.skin-datalands .status{display:flex;align-items:center;gap:10px;margin:0;font-size:12px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.skin-datalands .status__dot{width:8px;height:8px;border-radius:50%;background:var(--c-ember);display:block}
+@media (max-width:1060px){.skin-datalands .status{display:none}}
+.skin-datalands .burger{border-radius:var(--r-pill);border-color:var(--c-line)}
+.skin-datalands .mobile-menu{background:#000}
+.skin-datalands .mobile-menu li a{background:#1d1a1a;border-radius:var(--r-pill);font-family:var(--f-mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px}
+
+/* ---- Hero: el wordmark ocupa la nave ---- */
+.skin-datalands .hero{background:#000;align-items:stretch}
+.skin-datalands .hero__shade{background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.15) 60%)}
+.skin-datalands .hero__bg{background:radial-gradient(38% 52% at 80% 28%,rgba(255,76,51,.16),transparent 70%),#000}
+.skin-datalands .hero__content{display:flex;flex-direction:column;justify-content:flex-end;padding-block:32px 40px}
+.skin-datalands .hero__title{display:block;margin:0 0 20px;letter-spacing:0}
+.skin-datalands .hero__w1{display:block;font-family:var(--f-head);font-weight:var(--head-w);text-transform:uppercase;font-size:clamp(150px,41vw,560px);line-height:.83;letter-spacing:-.01em;margin-left:-.03em}
+.skin-datalands .hero__w2{display:block;font-family:var(--f-mono);font-size:clamp(12px,1.3vw,16px);letter-spacing:.1em;text-transform:uppercase;margin-top:18px;color:var(--c-ink)}
+.skin-datalands .hero__sub{color:var(--c-grey);font-size:var(--fs-lead);max-width:44ch}
+.skin-datalands .hero__cta{margin-top:6px}
+.skin-datalands .hero__pause,.skin-datalands .hero__dot{border-radius:var(--r-pill)}
+.skin-datalands .hero__pause{border-color:var(--c-line)}
+.skin-datalands .page-hero{background:#000;border-bottom:1px solid #1d1a1a;padding-block:96px 56px}
+.skin-datalands .page-hero__title{font-size:var(--fs-display);max-width:14ch}
+.skin-datalands .page-hero__text{color:var(--c-grey);font-size:var(--fs-lead)}
+
+/* ---- Secciones: todo sobre el vacío; la profundidad es de valor, no de sombra ---- */
+.skin-datalands .section--skin,.skin-datalands .section--form,.skin-datalands .section--booking{background:#000;color:var(--c-ink)}
+.skin-datalands .section--skin{border-top:1px solid #1d1a1a}
+.skin-datalands .section--skin .eyebrow{color:var(--c-ink)}
+.skin-datalands .values{border-color:#1d1a1a}
+.skin-datalands .value{border-top:1px solid var(--c-line);padding-top:20px}
+.skin-datalands .value__n,.skin-datalands .step__n{font-size:12px;letter-spacing:.1em;color:var(--c-grey)}
+.skin-datalands .step__n{font-size:12px}
+.skin-datalands .step{border-top:1px solid var(--c-line)}
+.skin-datalands .value p,.skin-datalands .step p{color:var(--c-grey)}
+.skin-datalands .cta{background:#000;border-top:1px solid #1d1a1a}
+.skin-datalands .cta__title{font-size:var(--fs-h2)}
+
+/* ---- Tarjetas: "case study cards" en carbón, 30 px, barra magenta en artistas ---- */
+.skin-datalands .card{background:#1d1a1a;border-radius:var(--r-card);padding:14px 14px 22px;position:relative}
+.skin-datalands .card__media{border-radius:var(--r-media);margin-bottom:16px;background:#111}
+.skin-datalands .card__title,.skin-datalands .card__text,.skin-datalands .tags,.skin-datalands .card__actions{margin-inline:10px}
+.skin-datalands .card__text{color:var(--c-grey);font-size:14px}
+.skin-datalands .card__link{color:inherit}
+.skin-datalands .artist::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:4px;border-radius:0 4px 4px 0;background:var(--c-accent)}
+.skin-datalands .tags li{border:0;background:#000;color:var(--c-ink);border-radius:30px;padding:4px 12px;font-size:11px;letter-spacing:.08em}
+.skin-datalands .iconlink{border-color:var(--c-line)}
+.skin-datalands .chip{border-color:var(--c-line);color:var(--c-ink);border-radius:var(--r-pill);font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;padding:9px 18px}
+.skin-datalands .chip:hover{background:#1d1a1a}
+.skin-datalands .chip.is-active{background:var(--c-ink);color:#000;border-color:var(--c-ink)}
+.skin-datalands .ph,.skin-datalands .section--skin .ph{border-radius:var(--r-media);background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px),#111}
+.skin-datalands .ph span,.skin-datalands .section--skin .ph span{color:var(--c-grey);font-size:11px;letter-spacing:.1em}
+.skin-datalands .gallery__item,.skin-datalands .gallery__item .b14-img{border-radius:var(--r-media)}
+.skin-datalands .carousel__track,.skin-datalands .carousel__slide .b14-img,.skin-datalands .side__photos .b14-img,.skin-datalands .location .b14-img{border-radius:var(--r-card)}
+.skin-datalands .carousel__btn{background:#000;border:1px solid var(--c-line)}
+.skin-datalands .style-row .meta{color:var(--c-grey)}
+.skin-datalands .style-row .meta strong{color:var(--c-ink)}
+.skin-datalands .quotes blockquote{border:0;background:#1d1a1a;border-radius:var(--r-card);padding:36px}
+
+/* ---- Formularios: cápsula con papel claro sobre el vacío ---- */
+.skin-datalands .form{background:#1d1a1a;color:var(--c-ink);border-radius:var(--r-card);padding:clamp(24px,4vw,48px)}
+.skin-datalands .booking__form .form{box-shadow:none}
+.skin-datalands .field label{font-size:12px;letter-spacing:.1em;color:var(--c-ink)}
+.skin-datalands .field input,.skin-datalands .field select{background:var(--c-parchment);color:#111212;border:1px solid #111212;border-radius:var(--r-pill);padding:12px 22px}
+.skin-datalands .field textarea{background:var(--c-parchment);color:#111212;border:1px solid #111212;border-radius:24px;padding:16px 22px}
+.skin-datalands .field input::placeholder,.skin-datalands .field textarea::placeholder{color:#5c5c5c}
+.skin-datalands .field input:focus,.skin-datalands .field select:focus,.skin-datalands .field textarea:focus{outline:2px solid var(--c-accent);outline-offset:2px}
+.skin-datalands .field.has-error input,.skin-datalands .field.has-error select{border-color:var(--c-accent);border-width:2px}
+.skin-datalands .field__err{color:var(--c-ink)}
+.skin-datalands .check{color:var(--c-grey)}
+.skin-datalands .check input{accent-color:var(--c-accent)}
+.skin-datalands .notice{background:#1d1a1a;color:var(--c-ink);border:1px solid var(--c-line);border-radius:var(--r-card)}
+.skin-datalands .notice--err{border-color:var(--c-accent)}
+.skin-datalands .form__note,.skin-datalands .booking__alt{color:var(--c-grey)}
+
+/* ---- Reservar cita / FAQ / info ---- */
+.skin-datalands .benefits strong,.skin-datalands .timeline strong,.skin-datalands .info strong{font-family:var(--f-body);font-size:20px;letter-spacing:-.01em}
+.skin-datalands .benefits .ico{color:var(--c-accent)}
+.skin-datalands .timeline__n{background:#1d1a1a;color:var(--c-ink);border:1px solid var(--c-line);font-size:12px}
+.skin-datalands .faq__item{border:0;background:#1d1a1a;border-radius:24px;padding:0 26px}
+.skin-datalands .faq__item summary{font-family:var(--f-body);font-size:20px;letter-spacing:-.01em;padding-block:22px}
+.skin-datalands .info .ico{color:var(--c-ink)}
+
+/* ---- Pie, WhatsApp y cookies ---- */
+.skin-datalands .site-footer{border-top:1px solid #1d1a1a}
+.skin-datalands .footer__h{font-size:12px;letter-spacing:.1em;color:var(--c-ink)}
+.skin-datalands .social a{border-color:var(--c-line)}
+.skin-datalands .footer__legal{border-color:#1d1a1a}
+.skin-datalands .wa-float{font-size:12px;letter-spacing:.1em}
+.skin-datalands .cookie{background:#1d1a1a;border:1px solid var(--c-line);border-radius:var(--r-card)}
+.skin-datalands .cookie h2{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.skin-datalands .cookie .btn{background:transparent;color:var(--c-ink);border:1px solid var(--c-line)}
+.skin-datalands .cookie .btn:hover{background:var(--c-ink);color:#000}
+
+@media (max-width:620px){
+  .skin-datalands .section{padding-block:56px}
+  .skin-datalands .hero__w1{font-size:clamp(130px,52vw,260px)}
+}
+.skin-datalands .card{min-width:0;overflow:hidden}
+.skin-datalands .card__title{overflow-wrap:anywhere}
+@media (max-width:620px){.skin-datalands .card{padding:8px 8px 16px}.skin-datalands .card__title{font-size:12px}}

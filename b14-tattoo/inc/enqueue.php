@@ -64,9 +64,26 @@ function b14_root_css() {
 	return $out . '}';
 }
 
+function b14_skin() {
+	return 'datalands' === b14_opt( 'diseno' ) ? 'datalands' : 'clasico';
+}
+add_filter( 'body_class', function ( $c ) {
+	$c[] = 'skin-' . b14_skin();
+	return $c;
+} );
+
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'b14-main', B14_URI . '/assets/css/main.css', array(), B14_VERSION );
-	wp_add_inline_style( 'b14-main', b14_font_face_css() . b14_root_css() );
+	$extra = '';
+	if ( 'datalands' === b14_skin() ) {
+		foreach ( array( 400, 600 ) as $w ) {
+			$extra .= sprintf( "@font-face{font-family:'Martian Mono';font-style:normal;font-weight:%d;font-display:swap;src:url('%s') format('woff2');}\n", $w, esc_url_raw( B14_URI . '/assets/fonts/martian-mono-latin-' . $w . '-normal.woff2' ) );
+		}
+	}
+	wp_add_inline_style( 'b14-main', b14_font_face_css() . $extra . b14_root_css() );
+	if ( 'datalands' === b14_skin() ) {
+		wp_enqueue_style( 'b14-skin', B14_URI . '/assets/css/skin-datalands.css', array( 'b14-main' ), B14_VERSION );
+	}
 	wp_enqueue_script( 'b14-main', B14_URI . '/assets/js/main.js', array(), B14_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'b14-main', 'B14', array(
 		'analytics' => esc_url_raw( (string) b14_opt( 'analitica_src' ) ),

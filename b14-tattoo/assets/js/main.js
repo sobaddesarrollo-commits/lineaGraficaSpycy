@@ -149,6 +149,14 @@
     $$('[data-cookie-open]').forEach(function (b) { b.addEventListener('click', function () { showBanner(true); var first = $('[data-cookie="accept"]', banner); if (first) first.focus(); }); });
   }
 
+  /* ---- Hora de Quito (diseño Datalands) ---- */
+  var qt = $('[data-quito-time]');
+  if (qt && window.Intl) {
+    var fmt = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', hour12: false });
+    var tick = function () { qt.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 30000);
+  }
+
   /* ---- Aparición suave ---- */
   if (!reduce && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });

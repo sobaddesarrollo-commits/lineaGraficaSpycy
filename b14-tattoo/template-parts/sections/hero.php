@@ -22,7 +22,8 @@ $alt = (string) b14_get( 'hero_alt' );
 
 	<div class="wrap hero__content">
 		<p class="eyebrow"><?php b14_e( 'hero_eyebrow' ); ?></p>
-		<h1 class="hero__title"><?php b14_e( 'hero_titulo' ); ?></h1>
+		<?php $b14_t = explode( ' ', trim( (string) b14_get( 'hero_titulo' ) ), 2 ); ?>
+		<h1 class="hero__title"><span class="hero__w1"><?php echo esc_html( $b14_t[0] ); ?></span><?php if ( ! empty( $b14_t[1] ) ) : ?> <span class="hero__w2"><?php echo esc_html( $b14_t[1] ); ?></span><?php endif; ?></h1>
 		<p class="hero__sub"><?php b14_e( 'hero_sub' ); ?></p>
 		<div class="hero__cta">
 			<a class="btn" href="<?php echo esc_url( b14_url( 'contacto' ) ); ?>"><?php b14_e( 'hero_cta_texto' ); ?></a>

@@ -311,3 +311,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 
 /* Medida de lectura cómoda */
 .value p,.step p,.benefits span,.timeline span,.faq__item p,.footer__brand p{max-width:62ch}
+
+/* Estado en vivo: solo se muestra en el diseño Datalands */
+.status{display:none}

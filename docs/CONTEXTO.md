@@ -26,3 +26,6 @@ Tema `b14-tattoo`, prefijo `b14_`, ACF **gratis** (sin Repeater/Options Page): p
 - **claude-webkit** (Hainrixz): sus skills quedaron en `.claude/skills/` (ui-ux-pro-max, seo-audit, web-design-guidelines, humanizer, playwright-cli, deep-research, animación, etc.). No se copiaron su `CLAUDE.md` ni sus permisos (están pensados para landings en Next.js), ni `vercel-deploy` (sube el proyecto a un servicio externo). Uso aquí: revisión contra Web Interface Guidelines y auditoría SEO del tema.
 - **awesome-design-md** (VoltAgent): referencias Nike, Lamborghini, Ferrari y Bugatti en `referencia/design-md/`. Se aplicó a la tipografía y se escribió `DESIGN.md` en la raíz con el sistema de diseño de B14.
 - Cambios derivados: tipografía en dos niveles (títulos de impacto + texto legible en minúsculas; modo "todo en mayúsculas" disponible en Ajustes), escala `--fs-*`, `color-scheme`, `scroll-padding` bajo el header fijo, `touch-action`, `text-wrap`, esquema FAQPage, `lang="es-EC"`.
+
+## v1.1.0 — Skin Datalands
+Opción «Estilo visual» (`diseno`: clasico|datalands) en Ajustes. Clase de body `skin-*`, CSS extra `skin-datalands.css`. Probado: 0 violaciones axe, sin overflow horizontal a 390/1440, E2E del formulario OK.

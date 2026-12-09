@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'B14_VERSION', '1.0.0' );
+define( 'B14_VERSION', '1.1.0' );
 define( 'B14_DIR', get_template_directory() );
 define( 'B14_URI', get_template_directory_uri() );
 

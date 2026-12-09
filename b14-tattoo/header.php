@@ -38,6 +38,7 @@ $b14_logo = b14_attachment_id( b14_opt( 'logo' ) );
 			?>
 		</nav>
 
+		<p class="status" aria-hidden="true"><i class="status__dot"></i><span>Quito <span data-quito-time>·</span></span></p>
 		<a class="btn btn--sm nav-cta" href="<?php echo esc_url( b14_url( 'contacto' ) ); ?>">Reservar cita</a>
 		<button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
 			<?php echo b14_icon( 'menu', 24 ); // phpcs:ignore ?>
