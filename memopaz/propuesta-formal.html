@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta de desarrollo web · Memopaz</title>
+<meta name="claude:search" content="Propuesta comercial formal de la agencia SpicyAds para el sitio web de la funeraria Memopaz, en hojas A4 imprimibles. Incluye resumen ejecutivo, menús y submenús, desarrollo por página, especificaciones de hosting, dominio y correo, cronograma, inversión, condiciones y firmas, con dos mockups del sitio: inicio con menú desplegable y cotizador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:wght@300;400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  /* SpicyAds */
+  --s400:#f07422;--s500:#e53130;--s600:#c81f3a;--s700:#a5244a;--s900:#531228;
+  --w50:#faf7f4;--w100:#f1ebe5;--w200:#e2d8cf;--w300:#c8bab0;--w500:#756861;--w700:#342d29;--w800:#211c19;--w900:#171210;
+  --grad:linear-gradient(105deg,#f07422 0%,#e53130 48%,#a5244a 100%);
+  --ember:radial-gradient(120% 140% at 0% 0%,#f07422 0%,#c81f3a 55%,#7c1f3e 100%);
+  --display:'Anton','Hanken Grotesk',system-ui,sans-serif;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+  --shadow:0 10px 30px rgba(83,18,40,.10);
+  /* Memopaz (solo mockups) */
+  --vino:#56000d;--vino2:#3d0009;--piedra:#f5f0ee;--rosa:#ecdfdc;--malva:#dfc9c5;--plata:#dcdcdb;--papel:#fdfbfa;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--w100);color:var(--w700);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sheet{width:min(210mm,100%);min-height:297mm;margin:28px auto;background:#fff;box-shadow:var(--shadow);border-radius:6px;padding:20mm 18mm 26mm;position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media screen and (max-width:820px){.sheet{min-height:0;padding:28px 20px 56px;margin:12px auto;border-radius:0}}
+h1,h2,h3{margin:0;color:var(--w900)}
+h2{font:400 clamp(30px,5vw,44px)/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:6px 0 18px}
+h3{font:700 18px/1.3 var(--sans);margin:0 0 6px}
+p{margin:0 0 12px}
+.eb{font:700 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--s600);display:inline-flex;align-items:center;gap:9px}
+.eb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.lead{font-size:16.5px;line-height:1.6;color:var(--w700);max-width:64ch}
+.muted{color:var(--w500)}
+.small{font-size:13px}
+.rule{height:3px;width:64px;background:var(--grad);border-radius:3px;margin:4px 0 18px}
+/* cabecera y pie de hoja */
+.sh-top{display:flex;justify-content:space-between;align-items:center;font:400 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--w500);border-bottom:1px solid var(--w200);padding-bottom:10px;margin-bottom:26px}
+.sh-top img{height:22px}
+.sh-foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font:400 10px/1 var(--mono);letter-spacing:.1em;color:var(--w500);text-transform:uppercase}
+@media screen and (max-width:820px){.sh-foot{left:20px;right:20px;bottom:18px}}
+/* portada */
+.cover{background:var(--w900);color:var(--w50);padding:0}
+.cover .in{padding:16mm 18mm 14mm;flex:1;display:flex;flex-direction:column;position:relative;z-index:1}
+.cover .glow{position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(229,49,48,.45),rgba(165,36,74,.18) 45%,transparent 70%);filter:blur(10px)}
+.cover .glow2{position:absolute;left:-160px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(240,116,34,.25),transparent 65%)}
+.cover h1{font:400 clamp(48px,10vw,92px)/.95 var(--display);text-transform:uppercase;color:var(--w50);letter-spacing:-.01em}
+.cover h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;margin-top:auto}
+.cover .meta b{display:block;font:400 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--w300);margin-bottom:6px}
+.cover .meta span{font-size:14px;color:var(--w50)}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.sa{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--sans);letter-spacing:-.01em;color:var(--w50)}
+.sa img{height:40px}
+.clientlogo{background:var(--w50);border-radius:12px;padding:14px 18px}
+.clientlogo img{height:46px;display:block}
+/* componentes */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
+.card{background:#fff;border:1px solid var(--w200);border-radius:12px;padding:16px 18px}
+.card.sunk{background:var(--w50)}
+.card.dark{background:var(--w900);border-color:var(--w900);color:var(--w200)}
+.card.dark h3{color:var(--w50)}
+.card.spice{background:var(--ember);border:0;color:#fff}
+.card.spice h3,.card.spice .eb{color:#fff}
+.card.spice .eb::before{background:#fff}
+.stat b{display:block;font:400 34px/1 var(--display);color:var(--w900);letter-spacing:.01em;margin-bottom:6px}
+.stat.grad b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12.5px;color:var(--w500);line-height:1.4;display:block}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font:700 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--w500);text-align:left;padding:8px 8px;border-bottom:2px solid var(--w900)}
+td{padding:7px 8px;border-bottom:1px solid var(--w200);vertical-align:top}
+td.c{font:700 11px var(--mono);color:var(--s600);white-space:nowrap}
+tr.sub td:nth-child(2){padding-left:20px}
+tr.sub td:nth-child(2)::before{content:"↳ ";color:var(--w300)}
+.tag{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 9px;background:var(--w100);color:var(--w700);white-space:nowrap}
+.tag.hot{background:#fff2e9;color:var(--s600)}
+.tag.dk{background:var(--w900);color:var(--w50)}
+ul.l{list-style:none;padding:0;margin:0}
+ul.l li{padding:5px 0 5px 18px;position:relative;border-bottom:1px solid var(--w100);font-size:13px}
+ul.l li:last-child{border:0}
+ul.l li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:2px;background:var(--grad)}
+ul.x li::before{background:var(--w300)}
+.dark ul.l li{border-color:rgba(255,255,255,.1)}
+/* árbol de menús */
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.tree>div{border:1px solid var(--w200);border-radius:10px;padding:12px 12px 8px;background:#fff}
+.tree>div.has{border-color:transparent;background:var(--w50);box-shadow:inset 3px 0 0 var(--s500)}
+.tree h4{margin:0 0 6px;font:700 13px/1.3 var(--sans);color:var(--w900);display:flex;justify-content:space-between;gap:6px}
+.tree h4 i{font:700 10px var(--mono);color:var(--s600);font-style:normal}
+.tree ul{list-style:none;margin:0;padding:0;font-size:11.5px;color:var(--w700)}
+.tree li{padding:3px 0;border-top:1px dashed var(--w200)}
+/* cronograma */
+.gantt{display:grid;gap:8px}
+.gantt>div{display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;align-items:center;font-size:12.5px}
+.gantt .track{background:var(--w100);border-radius:6px;height:30px;position:relative}
+.gantt .bar{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--grad);color:#fff;font:700 10px/30px var(--mono);letter-spacing:.06em;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.gantt>div{grid-template-columns:1fr}}
+.price{font:400 clamp(60px,12vw,96px)/.9 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:36px;margin-top:auto;padding-top:40px}
+.sign div{border-top:1.5px solid var(--w900);padding-top:10px;font-size:12.5px}
+.sign b{display:block;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--w900);margin-bottom:22px}
+
+/* ===== marco de navegador para mockups ===== */
+.browser{border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(83,18,40,.18);border:1px solid var(--w200);background:var(--papel)}
+.browser .bar0{background:var(--w900);display:flex;align-items:center;gap:7px;padding:9px 12px}
+.browser .bar0 i{width:9px;height:9px;border-radius:50%;background:#4f4641}
+.browser .bar0 i:first-child{background:var(--s500)}.browser .bar0 i:nth-child(2){background:var(--s400)}
+.browser .bar0 span{margin-left:10px;flex:1;background:#2a2320;color:var(--w300);font:400 10.5px var(--mono);border-radius:6px;padding:5px 10px}
+.cap{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:12.5px;color:var(--w500)}
+.cap b{flex:none;font:700 10px/1.6 var(--mono);color:var(--s600);letter-spacing:.1em;white-space:nowrap}
+
+/* ===== mockup Memopaz (aislado con prefijo .mm) ===== */
+.mmz{width:900px}
+.mm{font:400 13px/1.55 'Inter',system-ui,sans-serif;color:#241c1d;background:var(--papel);position:relative}
+.mm h5{font:300 34px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--vino);margin:0;letter-spacing:-.02em}
+.mm .ey{font:600 9px/1.4 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--vino);display:block;margin-bottom:8px}
+.mm .strip{background:var(--piedra);color:var(--vino);font-size:10.5px;padding:6px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mm .strip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vino);margin-right:6px;animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(86,0,13,.45)}70%{box-shadow:0 0 0 7px rgba(86,0,13,0)}100%{box-shadow:0 0 0 0 rgba(86,0,13,0)}}
+.mm .hd{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid #ece6e4;position:relative;z-index:3;background:var(--papel)}
+.mm .hd img{height:30px;flex:none}
+.mm nav{display:flex;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.mm .it{position:relative}
+.mm .it>a{display:block;padding:6px 7px;border-radius:6px;color:#241c1d;text-decoration:none;font-size:11px;white-space:nowrap;cursor:pointer}
+.mm .it>a.on,.mm .it:hover>a{background:var(--piedra);color:var(--vino)}
+.mm .it>a small{font-size:8px;margin-left:2px}
+.mm .dd{position:absolute;left:0;top:100%;margin-top:6px;width:230px;background:var(--papel);border-radius:10px;padding:6px;box-shadow:inset 0 0 0 1px #ece6e4,0 18px 40px rgba(86,0,13,.12);opacity:0;visibility:hidden;transform:translateY(5px);transition:.25s}
+.mm .dd a{display:block;padding:7px 9px;border-radius:6px;font-size:11px;color:#241c1d;text-decoration:none}
+.mm .dd a:first-child,.mm .dd a:hover{background:var(--piedra);color:var(--vino)}
+.mm .it:hover .dd,.mm .it.open .dd{opacity:1;visibility:visible;transform:none}
+.mm .cta{background:var(--vino);color:var(--papel);border:0;border-radius:10px;padding:9px 12px;font-size:11px;white-space:nowrap;cursor:pointer;flex:none}
+.mm .cta.gh{background:transparent;color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
+.mm .body{padding:14px 16px 18px}
+.mm .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+.mm .hero .l{background:var(--piedra);border-radius:12px;padding:26px 22px;position:relative;overflow:hidden}
+.mm .hero .r{background:var(--plata);border-radius:12px;padding:16px;display:grid;gap:9px;align-content:center}
+.mm .pv{background:var(--papel);border-radius:10px;padding:12px 14px;animation:fl 6s ease-in-out infinite}
+.mm .pv:nth-child(2){animation-delay:-2s}.mm .pv:nth-child(3){animation-delay:-4s}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mm .pv .k{font:600 8px/1 'Inter';letter-spacing:.08em;text-transform:uppercase;color:var(--vino);opacity:.75}
+.mm .pv .n{font:300 18px/1.2 'Cormorant Garamond',serif;color:var(--vino)}
+.mm .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mm .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.mm .svc div{border-radius:10px;padding:12px;font-size:11px}
+.mm .svc b{display:block;font:300 16px/1.2 'Cormorant Garamond',serif;color:var(--vino);margin-bottom:2px}
+.mm .wa{position:absolute;right:12px;bottom:12px;background:var(--vino);color:var(--papel);border-radius:999px;padding:8px 13px;font-size:10.5px;z-index:4}
+.mm .q{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.mm .box{background:var(--rosa);border-radius:12px;padding:14px;margin-bottom:10px}
+.mm .opt{display:flex;gap:8px;align-items:center;background:var(--papel);border-radius:9px;padding:8px 10px;margin-bottom:6px;font-size:11px;cursor:pointer}
+.mm .opt input{accent-color:var(--vino);margin:0}
+.mm .opt:has(input:checked){box-shadow:inset 0 0 0 1.3px var(--vino)}
+.mm .opt em{margin-left:auto;font-style:normal;color:var(--vino);white-space:nowrap}
+.mm .tot{background:var(--malva);border-radius:12px;padding:16px}
+.mm .tot .big{font:300 44px/1 'Cormorant Garamond',serif;color:var(--vino);letter-spacing:-.03em}
+.mm .tot .ln{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;padding:5px 0;border-bottom:1px solid rgba(86,0,13,.14)}
+.mm .tabs{display:flex;gap:6px;margin-top:12px}
+.mm .tabs span{border-radius:999px;padding:5px 11px;font-size:10.5px;box-shadow:inset 0 0 0 1px var(--malva);color:var(--vino)}
+.mm .tabs span.on{background:var(--vino);color:var(--papel)}
+.mm .note{font-size:9.5px;font-style:italic;color:#5e4a4c}
+
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .sheet{margin:0;box-shadow:none;border-radius:0;width:210mm;height:297mm;min-height:0;break-after:page}
+  .sheet:last-child{break-after:auto}
+  *{animation:none!important}
+  .sheet{padding:15mm 16mm 22mm}
+  h2{font-size:36px;margin-bottom:12px}
+  .rule{margin-bottom:12px}
+  .sh-top{margin-bottom:18px}
+  td{padding:5px 7px}
+  #pages{font-size:11.5px}
+  .tree{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .tree li{padding:2px 0;font-size:10.5px}
+  .tree>div{padding:9px 10px 6px}
+  .lead{font-size:15px}
+  .card{padding:13px 15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="sheet cover">
+  <div class="glow"></div><div class="glow2"></div>
+  <div class="in">
+    <div class="brandrow">
+      <div class="sa"><img src="assets/logo-spicyads.svg" alt="">SpicyAds</div>
+      <span class="eb" style="color:var(--w300)">Propuesta comercial</span>
+    </div>
+    <div style="margin:auto 0 0;padding:24px 0 28px">
+      <span class="eb" style="color:var(--s400)">Desarrollo de sitio web</span>
+      <h1 style="margin-top:18px">Sitio web<br><span>Memopaz</span></h1>
+      <p class="lead" style="color:var(--w300);margin-top:22px;max-width:46ch">Propuesta de diseño y desarrollo de un sitio web a medida en WordPress, con atención 24/7, cotizador en línea, obituarios y servicio bilingüe para extranjeros.</p>
+      <div class="clientlogo" style="display:inline-block;margin-top:26px"><img src="assets/logo-memopaz.png" alt="Memopaz"></div>
+    </div>
+    <div class="meta">
+      <div><b>Cliente</b><span>Memopaz</span></div>
+      <div><b>Preparado por</b><span>SpicyAds</span></div>
+      <div><b>Fecha</b><span>15 de diciembre de 2026</span></div>
+      <div><b>Referencia</b><span>SA-WEB-MEMOPAZ-01</span></div>
+      <div><b>Validez</b><span>15 días</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · RESUMEN EJECUTIVO -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">01 · Resumen ejecutivo</span>
+  <h2>Un sitio que acompaña, informa y genera contactos</h2>
+  <div class="rule"></div>
+  <p class="lead">SpicyAds propone a Memopaz el diseño y desarrollo de un sitio web a medida, construido sobre la estructura de contenidos entregada por Memopaz. El sitio prioriza el contacto inmediato con las familias, presenta con claridad los servicios y planes, y convierte las visitas en cotizaciones y solicitudes por WhatsApp y formulario.</p>
+  <div class="grid g4" style="margin:22px 0">
+    <div class="card stat grad"><b>$300</b><span>+ IVA · total $345,00</span></div>
+    <div class="card stat"><b>4 SEM.</b><span>Plazo de ejecución</span></div>
+    <div class="card stat"><b>9 / 4</b><span>Menús principales / con submenú</span></div>
+    <div class="card stat"><b>17 + 2</b><span>Páginas + plantillas dinámicas</span></div>
+  </div>
+  <span class="eb" style="margin-top:8px">Objetivos del proyecto</span>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card sunk"><h3>Atención inmediata</h3><p class="small" style="margin:0">Llamada y WhatsApp visibles en todo momento, con un aviso permanente de atención 24/7 en sala y domicilio.</p></div>
+    <div class="card sunk"><h3>Cotizaciones en línea</h3><p class="small" style="margin:0">Un cotizador que calcula valores referenciales, consulta el auxilio funeral del IESS y envía el detalle por WhatsApp.</p></div>
+    <div class="card sunk"><h3>Venta de planes prepagados</h3><p class="small" style="margin:0">Planes individual, familias, corporativos y expatriados, presentados como landing para campañas.</p></div>
+    <div class="card sunk"><h3>Comunidad y posicionamiento</h3><p class="small" style="margin:0">Obituarios con condolencias, blog y apoyo al duelo para posicionar a Memopaz en Google y en su comunidad.</p></div>
+  </div>
+  <div class="card dark" style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <span class="tag hot">Por confirmar</span>
+    <span class="small" style="flex:1">Hosting y dominio se confirman con Memopaz; el correo que recibirá formularios y landings queda pendiente de definir. Ver sección 05.</span>
+  </div>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>02</span></div>
+</section>
+
+<!-- 3 · MENÚS -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">02 · Arquitectura de navegación</span>
+  <h2>Menús y submenús</h2>
+  <div class="rule"></div>
+  <p class="lead">El menú principal tiene 9 opciones. Cuatro de ellas despliegan un submenú, con 16 enlaces en total. En celular el menú se convierte en un panel plegable con los submenús visibles.</p>
+  <div class="tree" id="tree" style="margin:20px 0"></div>
+  <span class="eb">Navegación complementaria</span>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card sunk"><ul class="l">
+      <li><b>Barra superior 24/7:</b> aviso animado y teléfono con llamada directa.</li>
+      <li><b>Botón “Emergencia 24/7”:</b> fijo en la cabecera de todas las páginas.</li>
+      <li><b>WhatsApp flotante:</b> en todas las páginas, con mensaje predefinido.</li>
+    </ul></div>
+    <div class="card sunk"><ul class="l">
+      <li><b>Menú del pie:</b> marca, servicios, Memopaz, contacto y redes.</li>
+      <li><b>Enlaces legales:</b> política de privacidad y tratamiento de datos.</li>
+      <li><b>Selector de idioma:</b> español / English en extranjeros.</li>
+    </ul></div>
+  </div>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>03</span></div>
+</section>
+
+<!-- 4 · PÁGINAS -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">03 · Desarrollo por página</span>
+  <h2>Páginas, subpáginas y funciones</h2>
+  <div class="rule"></div>
+  <div style="overflow-x:auto"><table id="pages"></table></div>
+  <p class="small muted" style="margin-top:10px">El código de cada página (I, N, S1…) se usa para solicitar cambios durante la revisión: “código → cambio”.</p>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>04</span></div>
+</section>
+
+<!-- 5 · FUNCIONALIDADES -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">04 · Funcionalidades</span>
+  <h2>Botones, formularios y funciones dinámicas</h2>
+  <div class="rule"></div>
+  <div class="grid g3">
+    <div class="card spice"><span class="eb">Cotizador</span><h3 style="margin-top:10px">Total en tiempo real</h3><p class="small" style="margin:0">4 servicios de velación, 5 extras, consulta del auxilio funeral IESS y envío del resumen por WhatsApp. Precios editables desde el panel.</p></div>
+    <div class="card dark"><span class="eb" style="color:var(--s400)">Obituarios</span><h3 style="margin-top:10px">Condolencias moderadas</h3><p class="small" style="margin:0">Publicación ilimitada desde el panel, buscador, datos de velación, mensajes aprobados antes de mostrarse y botones para compartir.</p></div>
+    <div class="card dark"><span class="eb" style="color:var(--s400)">Bilingüe</span><h3 style="margin-top:10px">Español / English</h3><p class="small" style="margin:0">Servicio a extranjeros y plan para expatriados con cambio de idioma y versión en inglés indexable.</p></div>
+  </div>
+  <span class="eb" style="margin-top:22px">Botones principales</span>
+  <div style="overflow-x:auto;margin-top:10px"><table id="btns"></table></div>
+  <span class="eb" style="margin-top:22px">Formularios</span>
+  <div style="overflow-x:auto;margin-top:10px"><table id="forms"></table></div>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>05</span></div>
+</section>
+
+<!-- 6 · MOCKUP 1 -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">Mockup 01 · Página de inicio</span>
+  <h2>Inicio con menú desplegable</h2>
+  <div class="rule"></div>
+  <p class="lead" style="margin-bottom:18px">Dirección visual propuesta con la paleta del logotipo de Memopaz: vino como color de acción sobre tonos piedra, rosa ceniza y gris plata. Pase el cursor por el menú para ver los submenús.</p>
+  <div class="browser">
+    <div class="bar0"><i></i><i></i><i></i><span>www.memopaz.com · dominio por confirmar</span></div>
+    <div class="mmz"><div class="mm" id="mm1">
+      <div class="strip"><span><i></i>Atención inmediata 24/7 · sala y domicilio</span><span>Llámenos: 0999 000 000</span></div>
+      <div class="hd"><img src="assets/logo-memopaz.png" alt="Memopaz"><nav id="mmnav"></nav><button class="cta">Emergencia 24/7</button></div>
+      <div class="body">
+        <div class="hero">
+          <div class="l"><span class="ey">Funeraria · Cremación · Asistencia exequial</span><h5>Acompañamos cada despedida con serenidad y respeto</h5><p style="margin:12px 0 14px;font-size:12px">Estamos a su lado las 24 horas, en nuestras salas o en su domicilio.</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="cta">Necesito ayuda ahora →</button><button class="cta gh">Cotizar un servicio</button></div></div>
+          <div class="r">
+            <div class="pv"><div class="row"><span class="k">Obituario de hoy</span><span style="font-size:9.5px;background:var(--piedra);color:var(--vino);border-radius:99px;padding:3px 8px">Velación 10:00</span></div><div class="n">Elena María Ríos Vega</div><div style="font-size:10px;color:#5e4a4c">1941 – 2026 · Sala Los Olivos</div></div>
+            <div class="pv"><span class="k">Cotizador en línea</span><div class="row"><span style="font-size:10.5px">Velación con cremación</span><span class="n">$1.650</span></div></div>
+            <div class="pv"><span class="k">Plan familias</span><div class="row"><span style="font-size:10.5px">Hasta 6 personas</span><span class="n">$15/mes</span></div></div>
+          </div>
+        </div>
+        <div class="svc">
+          <div style="background:var(--piedra)"><b>Emergencia 24/7</b>Sala o domicilio</div>
+          <div style="background:var(--rosa)"><b>Velación completa</b>Cuerpo presente</div>
+          <div style="background:var(--malva)"><b>Cremación</b>Cuerpos y restos</div>
+          <div style="background:var(--plata)"><b>Repatriación</b>Nacional e internacional</div>
+        </div>
+      </div>
+      <span class="wa">WhatsApp</span>
+    </div></div>
+  </div>
+  <div class="cap"><b>Fig. 1</b><span>Cabecera con barra 24/7, logotipo, menú principal con el submenú de Servicios desplegado, botón de emergencia, hero con llamados a la acción y servicios destacados. Nombres, teléfono y precios de ejemplo.</span></div>
+    <div class="grid g3" style="margin-top:22px">
+    <div class="card sunk"><h3>Menú con submenús</h3><p class="small muted" style="margin:0">Desplegables suaves en computador; panel plegable en celular.</p></div>
+    <div class="card sunk"><h3>Contacto 24/7</h3><p class="small muted" style="margin:0">Barra superior, botón de emergencia y WhatsApp flotante siempre visibles.</p></div>
+    <div class="card sunk"><h3>Vista previa dinámica</h3><p class="small muted" style="margin:0">Obituario del día, cotizador y planes se actualizan desde el panel.</p></div>
+  </div>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>06</span></div>
+</section>
+
+<!-- 7 · MOCKUP 2 -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">Mockup 02 · Cotizador</span>
+  <h2>Cotizador en línea</h2>
+  <div class="rule"></div>
+  <p class="lead" style="margin-bottom:18px">El visitante elige el servicio y los extras, indica si la persona era afiliada al IESS y envía la cotización por WhatsApp. Pruebe las opciones: el total se actualiza al instante.</p>
+  <div class="browser">
+    <div class="bar0"><i></i><i></i><i></i><span>www.memopaz.com/cotizador</span></div>
+    <div class="mmz"><div class="mm">
+      <div class="hd"><img src="assets/logo-memopaz.png" alt="Memopaz"><nav id="mmnav2"></nav><button class="cta">Emergencia 24/7</button></div>
+      <div class="body">
+        <div style="background:var(--piedra);border-radius:12px;padding:18px 20px"><span class="ey">Cotizador</span><h5 style="font-size:28px">Conozca el valor aproximado en un minuto</h5></div>
+        <div class="tabs"><span class="on">Servicio funerario</span><span>Planes prepagados</span></div>
+        <div class="q" id="quote">
+          <div>
+            <div class="box"><span class="ey">1 · Tipo de servicio</span><div id="qt"></div></div>
+            <div class="box"><span class="ey">2 · Extras</span><div id="qx"></div></div>
+            <div class="box" style="margin:0"><span class="ey">3 · Auxilio funeral IESS</span><label class="opt"><input type="checkbox" id="iess">La persona era afiliada, jubilada o pensionista del IESS</label><div id="iessN" class="note" hidden>Podría aplicar al auxilio de funerales; le asesoramos en el trámite.</div></div>
+          </div>
+          <div class="tot"><span class="ey">Su cotización</span><div class="big" id="tot">$0</div><div id="lines" style="margin:12px 0 14px"></div><button class="cta" style="width:100%">Enviar por WhatsApp</button><p class="note" style="margin:10px 0 0">Precios de ejemplo; Memopaz los define y edita desde el panel.</p></div>
+        </div>
+      </div>
+      <span class="wa">WhatsApp</span>
+    </div></div>
+  </div>
+  <div class="cap"><b>Fig. 2</b><span>Cotizador con selección de servicio, extras y consulta del auxilio IESS. El botón abre WhatsApp con el detalle y el total. La pestaña “Planes prepagados” calcula la cuota mensual de cada plan.</span></div>
+    <div class="grid g3" style="margin-top:22px">
+    <div class="card sunk"><h3>Precios editables</h3><p class="small muted" style="margin:0">Memopaz actualiza servicios, extras y cuotas sin tocar el diseño.</p></div>
+    <div class="card sunk"><h3>Auxilio IESS</h3><p class="small muted" style="margin:0">Identifica a las familias que podrían recibir el auxilio de funerales.</p></div>
+    <div class="card sunk"><h3>Envío por WhatsApp</h3><p class="small muted" style="margin:0">El detalle y el total llegan listos al asesor de Memopaz.</p></div>
+  </div>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>07</span></div>
+</section>
+
+<!-- 8 · TÉCNICO -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">05 · Especificaciones técnicas</span>
+  <h2>Hosting, dominio y correo</h2>
+  <div class="rule"></div>
+  <div class="grid g3" id="tech"></div>
+  <span class="eb" style="margin-top:22px">Plataforma y herramientas</span>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card sunk"><ul class="l">
+      <li>WordPress con tema desarrollado a medida, sin plantillas de terceros.</li>
+      <li>Campos editables (ACF gratuito): textos, fotos, precios y mostrar u ocultar secciones.</li>
+      <li>Ajustes globales: teléfono, WhatsApp, correo, redes y horarios en un solo lugar.</li>
+      <li>Tipos de contenido propios: obituarios, talleres y blog.</li>
+    </ul></div>
+    <div class="card sunk"><ul class="l">
+      <li>SEO técnico: títulos, descripciones, sitemap y Google Search Console.</li>
+      <li>Seguridad: antispam, protección de formularios y actualizaciones.</li>
+      <li>Caché y optimización de imágenes para carga rápida en celular.</li>
+      <li>Copias de seguridad programadas. Sin licencias de pago.</li>
+    </ul></div>
+  </div>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>08</span></div>
+</section>
+
+<!-- 9 · ALCANCE Y CRONOGRAMA -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">06 · Alcance</span>
+  <h2>Qué incluye la propuesta</h2>
+  <div class="rule"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Incluido</h3><ul class="l" id="inc"></ul></div>
+    <div class="card sunk"><h3>No incluido · se cotiza aparte</h3><ul class="l x" id="exc"></ul></div>
+  </div>
+  <span class="eb" style="margin-top:26px">07 · Cronograma</span>
+  <div class="gantt" id="gantt" style="margin-top:14px"></div>
+  <p class="small muted" style="margin-top:10px">El plazo inicia con el anticipo y la entrega de contenidos por parte de Memopaz.</p>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>09</span></div>
+</section>
+
+<!-- 10 · INVERSIÓN Y CONDICIONES -->
+<section class="sheet">
+  <div class="sh-top"><img src="assets/logo-spicyads.svg" alt=""><span>Propuesta · Sitio web Memopaz</span></div>
+  <span class="eb">08 · Inversión</span>
+  <div class="grid g2" style="align-items:end;margin-top:10px">
+    <div><div class="price">$300</div><p class="lead" style="margin-top:8px">+ IVA 15 %. Pago único por diseño y desarrollo.</p></div>
+    <table>
+      <tr><th>Concepto</th><th style="text-align:right">Valor</th></tr>
+      <tr><td>Diseño y desarrollo del sitio web</td><td style="text-align:right">$300,00</td></tr>
+      <tr><td>IVA 15 %</td><td style="text-align:right">$45,00</td></tr>
+      <tr><td><b>Total</b></td><td style="text-align:right"><b>$345,00</b></td></tr>
+      <tr><td>Anticipo 50 % · al aprobar</td><td style="text-align:right">$172,50</td></tr>
+      <tr><td>Saldo 50 % · a la publicación</td><td style="text-align:right">$172,50</td></tr>
+    </table>
+  </div>
+  <span class="eb" style="margin-top:28px">09 · Condiciones generales</span>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card sunk"><ul class="l">
+      <li>Propuesta válida por 15 días desde su fecha de emisión.</li>
+      <li>Hosting, dominio y cuentas de correo son contratados y pagados por Memopaz y quedan a su nombre.</li>
+      <li>Incluye dos rondas de cambios sobre el prototipo y una sobre el sitio publicado.</li>
+      <li>Los cambios fuera del alcance descrito se cotizan por separado.</li>
+    </ul></div>
+    <div class="card sunk"><ul class="l">
+      <li>Memopaz entrega textos, fotos, precios y datos de contacto; los retrasos en la entrega extienden el plazo.</li>
+      <li>Al cancelar el saldo, Memopaz recibe accesos de administrador y la propiedad del sitio.</li>
+      <li>Incluye 30 días de soporte técnico posteriores a la publicación.</li>
+      <li>Los precios del cotizador mostrados en los mockups son de ejemplo.</li>
+    </ul></div>
+  </div>
+  <span class="eb" style="margin-top:28px">10 · Aceptación</span>
+  <p class="small" style="margin-top:10px">Con la firma de este documento, Memopaz acepta la propuesta y autoriza el inicio del proyecto contra el pago del anticipo.</p>
+  <div class="sign">
+    <div><b>Por Memopaz</b>Nombre:<br>Cargo:<br>Fecha:</div>
+    <div><b>Por SpicyAds</b>Nombre:<br>Cargo:<br>Fecha:</div>
+  </div>
+  <div class="sh-foot"><span>SpicyAds · SA-WEB-MEMOPAZ-01</span><span>10</span></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const MENU=[
+ ['Inicio',[]],
+ ['Nosotros',['Reseña histórica','Instalaciones','Nuestro personal','Ubicación']],
+ ['Servicios',['Emergencia en sala y domicilio 24/7','Servicio completo con cuerpo presente','Servicio completo con cremación','Asistencia exequial prepagada','Otros servicios','Asesoría legal']],
+ ['Extranjeros',[]],
+ ['Obituarios',[]],
+ ['Cotizador',['Servicio funerario','Planes prepagados']],
+ ['Apoyo al duelo',['Talleres','Ayuda psicológica','Asesoría legal','Blog']],
+ ['Blog',[]],
+ ['Contacto',[]]
+];
+$('#tree').innerHTML=MENU.map(([t,s],i)=>`<div class="${s.length?'has':''}"><h4>${i+1}. ${t}<i>${s.length?s.length+' sub':''}</i></h4>${s.length?`<ul>${s.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<ul><li style="border:0;color:#a1938a">Enlace directo</li></ul>'}</div>`).join('');
+const nav=(open)=>MENU.map(([t,s])=>`<div class="it${t===open?' open':''}"><a class="${t===open?'on':''}">${t}${s.length?'<small>▾</small>':''}</a>${s.length?`<div class="dd">${s.map(x=>`<a>${x}</a>`).join('')}</div>`:''}</div>`).join('');
+$('#mmnav').innerHTML=nav('Servicios');
+const fit=()=>document.querySelectorAll('.mmz').forEach(z=>{z.style.zoom=Math.min(1,z.parentElement.clientWidth/900)});
+new ResizeObserver(fit).observe(document.body);fit();
+matchMedia('print').addEventListener('change',fit);addEventListener('beforeprint',fit);
+$('#mmnav2').innerHTML=nav('');
+$('#mmnav2').querySelectorAll('.it>a')[5].classList.add('on');
+const m1=$('#mm1');m1.addEventListener('mouseover',e=>{if(e.target.closest('.it'))m1.querySelector('.it.open')?.classList.remove('open')});
+
+const P=[
+ ['I','Inicio','Página','Hero 24/7, vista previa de obituario, cotizador y plan; servicios, planes, extranjeros, obituarios, FAQ'],
+ ['N','Nosotros','Página','Reseña histórica, línea de tiempo, instalaciones, personal y ubicación con mapa'],
+ ['S','Servicios','Índice','6 tarjetas hacia cada subpágina y llamado a cotizar'],
+ ['S1','Emergencia en sala y domicilio 24/7','Subpágina','Cómo actuamos, qué incluye; botones Llamar y WhatsApp',1],
+ ['S2','Servicio completo con cuerpo presente','Subpágina','Qué incluye, fotos de salas, precio referencial; Cotizar',1],
+ ['S3','Servicio completo con cremación','Subpágina','Qué incluye, restos exhumados, precio referencial; Cotizar',1],
+ ['S4','Asistencia exequial prepagada','Subpágina','Plan individual, familias y corporativos; comparativa; landing de campañas',1],
+ ['S5','Otros servicios','Subpágina','9 servicios complementarios con botón de consulta',1],
+ ['S6','Asesoría legal','Subpágina','Posesión efectiva, declaración juramentada, trámites; formulario',1],
+ ['E','Servicio a extranjeros (ES / EN)','2 páginas','8 servicios, plan para expatriados, contacto bilingüe'],
+ ['O','Obituarios','Listado','Buscador por nombre y listado de obituarios'],
+ ['O1','Obituario individual','Plantilla','Datos de velación, condolencias moderadas, compartir en redes',1],
+ ['C','Cotizador','Interactiva','Servicios, extras, auxilio IESS y planes; envío por WhatsApp'],
+ ['D','Apoyo al duelo','Página','Talleres con fecha y formulario de ayuda psicológica'],
+ ['B','Blog','Listado','Filtros por categoría: velación, cremación, duelo, trámites'],
+ ['B1','Artículo del blog','Plantilla','Contenido, compartir, llamado a contactar y relacionados',1],
+ ['K','Contacto','Página','WhatsApp, llamada, formulario con asunto, redes y mapa'],
+ ['L','Política de privacidad','Legal','Tratamiento de datos según la Ley Orgánica de Protección de Datos Personales']
+];
+$('#pages').innerHTML='<tr><th>Cód.</th><th>Página</th><th>Tipo</th><th>Secciones y funciones</th></tr>'+P.map(([c,t,k,d,s])=>`<tr class="${s?'sub':''}"><td class="c">${c}</td><td><b>${t}</b></td><td><span class="tag${k==='Plantilla'?' hot':k==='Subpágina'?'':' dk'}">${k}</span></td><td>${d}</td></tr>`).join('');
+
+$('#btns').innerHTML='<tr><th>Botón</th><th>Ubicación</th><th>Acción</th></tr>'+[
+ ['Emergencia 24/7','Cabecera, todas las páginas','Contacto inmediato; llamada directa en celular'],
+ ['WhatsApp flotante','Todas las páginas','Abre WhatsApp con mensaje predefinido'],
+ ['Necesito ayuda ahora','Inicio','Lleva a contacto inmediato'],
+ ['Cotizar un servicio / mi plan','Inicio, servicios, planes','Abre el cotizador con la opción elegida'],
+ ['Enviar por WhatsApp','Cotizador','Envía el detalle y el total de la cotización'],
+ ['Enviar condolencia · Compartir','Obituario individual','Mensaje a moderación; compartir en Facebook y WhatsApp'],
+ ['Español / English','Extranjeros','Cambia el idioma de la página'],
+ ['Cómo llegar','Nosotros, contacto','Abre la ubicación en Google Maps']
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('#forms').innerHTML='<tr><th>Formulario</th><th>Destino</th></tr>'+[
+ ['Contacto general · Asesoría legal · Talleres','Correo de formularios (pendiente de definir)'],
+ ['Ayuda psicológica (confidencial)','Correo de formularios o del área de duelo'],
+ ['Condolencias','Panel de WordPress (moderación) y aviso por correo'],
+ ['Cotizador y planes','WhatsApp de Memopaz con el detalle']
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+
+$('#tech').innerHTML=[
+ ['Hosting','Por confirmar',['cPanel con PHP 8.1 o superior','MySQL 5.7+ / MariaDB 10.4+','5 GB SSD o más','SSL gratuito (AutoSSL)','Copias de seguridad automáticas','Límite de envío: 100 correos/hora o más']],
+ ['Dominio','Por confirmar',['Opciones: memopaz.com o memopaz.com.ec','Registrado a nombre de Memopaz','Renovación anual a cargo del cliente','Configuración de DNS por SpicyAds','Versión en inglés bajo /en/']],
+ ['Correo de formularios','Pendiente',['Cuenta que recibe contactos y landings (ej. info@)','Responsable y horario de revisión','Envío autenticado SMTP','Registros SPF, DKIM y DMARC','Correo de respaldo']]
+].map(([t,s,l],i)=>`<div class="card ${i===2?'dark':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h3 style="margin:0">${t}</h3><span class="tag hot">${s}</span></div><ul class="l">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+$('#inc').innerHTML=['Diseño a medida con la identidad de Memopaz, adaptable a todo dispositivo','17 páginas y 2 plantillas dinámicas','9 menús con 4 submenús y navegación complementaria','Cotizador de servicios y planes con WhatsApp y consulta IESS','Obituarios con condolencias moderadas','Blog con categorías y 3 artículos cargados','Sección bilingüe para extranjeros','Formularios conectados al correo definido','SEO básico, Search Console y mapa de Google','Instalación, SSL y configuración de correo de envío','Capacitación de 1 hora y guía de uso','30 días de soporte técnico'].map(x=>`<li>${x}</li>`).join('');
+$('#exc').innerHTML=['Hosting, dominio y cuentas de correo','Traducción al inglés del resto del sitio','Pagos en línea o pasarela de pago','Sesión de fotos o video','Redacción de textos y artículos','Publicidad pagada y redes sociales','Mantenimiento mensual posterior al soporte'].map(x=>`<li>${x}</li>`).join('');
+$('#gantt').innerHTML=[['Semana 1',0,25,'Prototipo y aprobación'],['Semana 2',25,25,'Tema, menús y páginas'],['Semana 3',50,25,'Cotizador, obituarios, blog, bilingüe'],['Semana 4',75,25,'Contenido, pruebas, publicación']].map(([w,s,l,t])=>`<div><span><b>${w}</b> · ${t}</span><div class="track"><div class="bar" style="left:${s}%;width:${l}%"></div></div></div>`).join('');
+
+const QT=[['Velación en sala, cuerpo presente',1450],['Velación en sala, con cremación',1650],['Velación en domicilio, cuerpo presente',950],['Velación en domicilio, con cremación',1150]];
+const QX=[['Arreglos florales',80],['Parte mortuorio',40],['Acompañamiento musical',120],['Eucaristía',60]];
+const money=n=>'$'+n.toLocaleString('es-EC');
+$('#qt').innerHTML=QT.map(([t,p],i)=>`<label class="opt"><input type="radio" name="qt" value="${i}" ${i===1?'checked':''}>${t}<em>${money(p)}</em></label>`).join('');
+$('#qx').innerHTML=QX.map(([t,p],i)=>`<label class="opt"><input type="checkbox" value="${i}" ${i===0?'checked':''}>${t}<em>+${money(p)}</em></label>`).join('');
+function calc(){
+  const t=QT[+document.querySelector('input[name=qt]:checked').value];
+  const ex=[...document.querySelectorAll('#qx input:checked')].map(x=>QX[+x.value]);
+  const iess=$('#iess').checked;$('#iessN').hidden=!iess;
+  $('#tot').textContent=money(t[1]+ex.reduce((a,x)=>a+x[1],0));
+  $('#lines').innerHTML=[t,...ex].map(([a,b])=>`<div class="ln"><span>${a}</span><span>${money(b)}</span></div>`).join('')+(iess?'<div class="ln"><span>Auxilio IESS</span><span>A validar</span></div>':'');
+}
+$('#quote').addEventListener('change',calc);calc();
+}
+</script>
+</body>
+</html>

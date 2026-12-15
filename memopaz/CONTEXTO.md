@@ -36,3 +36,10 @@ obituarios y talleres son ficticios y están marcados como ejemplo.
 
 ## Arquitectura (v2)
 9 menús, 4 con submenú (16 enlaces). 17 páginas (incl. /en/foreigners) + 2 plantillas dinámicas (obituario, artículo). Detalle por página, botones y formularios en la sección 3 y 4 de la propuesta.
+
+## Propuesta formal (estilo SpicyAds) · 15/12/2026
+Documento para enviar al cliente, en hojas A4 con la identidad de SpicyAds (Anton, Hanken Grotesk, Space Mono, gradiente ají).
+- Página: https://claude.ai/artifact/2SyTuMMXULKV1Z94oJNG22 · fuente `memopaz/propuesta-formal.html`
+- PDF: `memopaz/Propuesta-Formal-Memopaz-SpicyAds.pdf` (10 hojas)
+- Solo 2 mockups: Inicio con menú desplegable y Cotizador. Menús y submenús en la hoja 03.
+- El prototipo completo (`index.html`) queda como material interno para la fase de diseño.
