@@ -1,12 +1,15 @@
 # Memopaz · Sitio web (propuesta)
 
-Estado al 15/12/2026: **propuesta + prototipo navegable v1**, pendiente de revisión del cliente. No se desarrolla el tema hasta su aprobación.
+Estado al 15/12/2026: **propuesta + prototipo navegable v2 (colores del logo Memopaz)**, pendiente de revisión del cliente. No se desarrolla el tema hasta su aprobación.
 
 | Pieza | Dónde |
 |---|---|
 | Propuesta + mockup (artifact con comentarios por bloque) | https://claude.ai/artifact/14kutZQE6pt9CTQV6ZmZPu |
 | Fuente del prototipo | `memopaz/index.html` |
-| Sistema de diseño | `memopaz/design.md` (Ease Health · botánico sobre crema) |
+| Sistema de diseño | `memopaz/design.md` (estructura Ease Health) recoloreado con la paleta del logo: vino #56000d, piedra #f5f0ee, rosa ceniza #ecdfdc, malva #dfc9c5, gris plata #dcdcdb, papel #fdfbfa |
+| Logo | `memopaz/assets/logo-memopaz.png` (recortado del JPG del cliente; pedir vector) |
+| PDF para el cliente | `memopaz/Propuesta-Web-Memopaz.pdf` (propuesta + 9 mockups) |
+| Mockups PNG | `memopaz/mockups/` (escritorio y móvil) |
 | Estructura pedida por el cliente | `ESTRUCTURA_PAGINA_WEB_MEMOPAZ.docx` (recibido por chat) |
 
 ## Alcance propuesto
@@ -30,3 +33,6 @@ Hosting y dominio a cargo del cliente.
 ## Datos de ejemplo en el mockup
 Teléfono 0999 000 000, precios ($1.450 / $1.650 / $950 / $1.150, extras, planes $9/$15/$4/$19),
 obituarios y talleres son ficticios y están marcados como ejemplo.
+
+## Arquitectura (v2)
+9 menús, 4 con submenú (16 enlaces). 17 páginas (incl. /en/foreigners) + 2 plantillas dinámicas (obituario, artículo). Detalle por página, botones y formularios en la sección 3 y 4 de la propuesta.

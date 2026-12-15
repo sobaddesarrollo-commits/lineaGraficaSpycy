@@ -4,215 +4,241 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Memopaz · Propuesta web y mockups</title>
-<meta name="claude:search" content="Propuesta comercial y prototipo navegable del sitio web de una funeraria. Incluye alcance, mapa del sitio, cronograma e inversión, y mockups interactivos de inicio, servicios, servicio a extranjeros bilingüe, obituarios con condolencias, cotizador, apoyo al duelo, blog y contacto. Estética botánica en verdes salvia y crema con títulos serif ligeros.">
+<meta name="claude:search" content="Propuesta comercial y prototipo navegable del sitio web de la funeraria Memopaz, con los colores vino y piedra de su logotipo. Incluye menús y submenús, desarrollo de cada página y subpágina, botones y formularios, requisitos de hosting, dominio y correo, cronograma e inversión, y mockups interactivos de inicio, servicios, extranjeros bilingüe, obituarios con condolencias, cotizador, apoyo al duelo, blog y contacto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --ink:#0f3e17;          /* Forest Ink */
-  --ink-2:#0c2f10;        /* Forest Shadow */
-  --sage:#b1dbb8;         /* Sage Mist */
-  --lime:#e1f4df;         /* Keylime Wash */
-  --mint:#cfe7d3;         /* Mint Veil */
-  --slate:#b6ced5;        /* Slate Hush */
-  --paper:#fffefc;        /* Cream Paper */
-  --char:#222222;         /* Charcoal */
-  --line:#efeeeb;         /* Border Mist */
-  --serif:'Cormorant Garamond','Faire Octave',Georgia,serif;
-  --sans:'Inter','Suisse Intl',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --vino:#56000d;         /* Vino Memopaz (color del logotipo) */
+  --vino-2:#3d0009;       /* Vino profundo · hover */
+  --piedra:#f5f0ee;       /* Piedra clara · hero y tarjetas suaves */
+  --rosa:#ecdfdc;         /* Rosa ceniza · secciones */
+  --malva:#dfc9c5;        /* Malva · paneles destacados */
+  --plata:#dcdcdb;        /* Gris plata · contrapunto (fondo del logo) */
+  --papel:#fdfbfa;        /* Papel · fondo de página */
+  --char:#241c1d;         /* Texto */
+  --suave:#5e4a4c;        /* Texto secundario */
+  --line:#ece6e4;         /* Líneas finas */
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --r:14px;--r-nav:7px;--pill:999px;
   --maxw:1200px;--gut:clamp(16px,4vw,42px);--sec:clamp(64px,8vw,96px);
   --ease:cubic-bezier(.25,.46,.45,.94);--dur:.45s;
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;background:var(--paper);color:var(--char);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:300;color:var(--ink);margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--papel);color:var(--char);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:300;color:var(--vino);margin:0}
 p{margin:0 0 14px}
-a{color:var(--ink)}
+a{color:var(--vino)}
 button,input,select,textarea{font:inherit}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
 .sec{padding:var(--sec) 0}
 .d-xl{font-size:clamp(42px,6.4vw,74px);line-height:1.05;letter-spacing:-.03em}
-.d-lg{font-size:clamp(36px,5vw,56px);line-height:1.12;letter-spacing:-.03em}
-.d-md{font-size:clamp(30px,3.6vw,40px);line-height:1.2;letter-spacing:-.01em}
+.d-lg{font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-.03em}
+.d-md{font-size:clamp(28px,3.6vw,40px);line-height:1.2;letter-spacing:-.01em}
 .d-sm{font-size:23px;line-height:1.3}
-.eyebrow{font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;display:block}
-.lead{font-size:18px;line-height:1.55;color:var(--char);max-width:60ch}
-.muted{color:#4a5a4d}
-.small{font-size:13px}
-.note{font-size:13px;color:#4a5a4d;font-style:italic}
+.eyebrow{font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--vino);margin-bottom:14px;display:block}
+.lead{font-size:18px;line-height:1.55;color:var(--char);max-width:62ch}
+.muted{color:var(--suave)}
+.small{font-size:14px}
+.note{font-size:13px;color:var(--suave);font-style:italic}
 
-/* botones */
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:0;border-radius:var(--r);padding:14px 21px;font-size:15px;text-decoration:none;cursor:pointer;transition:background var(--dur) var(--ease),transform .2s var(--ease);min-height:44px}
-.btn:hover{background:var(--ink-2);transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--vino);color:var(--papel);border:0;border-radius:var(--r);padding:14px 21px;font-size:15px;text-decoration:none;cursor:pointer;transition:background var(--dur) var(--ease),transform .2s var(--ease);min-height:44px}
+.btn:hover{background:var(--vino-2);transform:translateY(-1px)}
 .btn svg{transition:transform .3s var(--ease)}.btn:hover svg{transform:translateX(3px)}
-.btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.btn--ghost:hover{background:var(--paper)}
+.btn--ghost{background:transparent;color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
+.btn--ghost:hover{background:var(--papel)}
 .btn--lg{padding:20px 28px;font-size:16px}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border-radius:var(--pill);padding:7px 14px;font-size:13px;border:0;cursor:pointer;white-space:nowrap;min-height:36px;transition:background .25s}
-.pill.on{background:var(--ink);color:var(--paper)}
-.pill--line{box-shadow:inset 0 0 0 1px var(--sage)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--papel);color:var(--vino);border-radius:var(--pill);padding:7px 14px;font-size:13px;border:0;cursor:pointer;white-space:nowrap;min-height:36px;transition:background .25s}
+.pill.on{background:var(--vino);color:var(--papel)}
+.pill--line{box-shadow:inset 0 0 0 1px var(--malva)}
+.chip{display:inline-block;border-radius:var(--pill);padding:4px 11px;font-size:12px;font-weight:600;background:var(--vino);color:var(--papel)}
+.chip--soft{background:var(--papel);color:var(--vino)}
+:focus-visible{outline:2px solid var(--vino);outline-offset:3px}
 
-/* tarjetas */
 .card{border-radius:var(--r);padding:clamp(24px,3vw,42px);transition:transform .35s var(--ease)}
-.c-lime{background:var(--lime)}.c-mint{background:var(--mint)}.c-sage{background:var(--sage)}.c-slate{background:var(--slate)}.c-paper{background:var(--paper)}
+.c-piedra{background:var(--piedra)}.c-rosa{background:var(--rosa)}.c-malva{background:var(--malva)}.c-plata{background:var(--plata)}.c-papel{background:var(--papel)}
 .card.lift:hover{transform:translateY(-4px)}
 .grid{display:grid;gap:21px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.ico{width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center;margin-bottom:18px}
-.ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ico{width:44px;height:44px;border-radius:50%;background:var(--papel);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:22px;height:22px;stroke:var(--vino);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .list{list-style:none;padding:0;margin:0}
-.list li{padding:11px 0;border-bottom:1px solid rgba(15,62,23,.12);display:flex;gap:10px;align-items:flex-start}
+.list li{padding:10px 0;border-bottom:1px solid rgba(86,0,13,.12);display:flex;gap:10px;align-items:flex-start}
 .list li:last-child{border-bottom:0}
-.list li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-top:9px}
+.list li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--vino);margin-top:10px}
 
-/* barra de revisión (fuera del sitio) */
-.rev{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--paper);font-size:13px}
+/* barra de revisión */
+.rev{position:sticky;top:0;z-index:60;background:var(--vino);color:var(--papel);font-size:13px}
 .rev .wrap{display:flex;align-items:center;gap:14px;min-height:52px;max-width:none}
 .rev b{font-weight:600;white-space:nowrap}
 .rev nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .rev nav::-webkit-scrollbar{display:none}
-.rev nav a{flex:none;color:var(--paper);text-decoration:none;opacity:.72;padding:8px 12px;border-radius:var(--r-nav);white-space:nowrap}
-.rev nav a.on{opacity:1;background:rgba(255,254,252,.14)}
-.rev nav .sep{flex:none;opacity:.35;padding:8px 4px}
+.rev nav a{flex:none;color:var(--papel);text-decoration:none;opacity:.72;padding:8px 12px;border-radius:var(--r-nav);white-space:nowrap}
+.rev nav a.on{opacity:1;background:rgba(253,251,250,.16)}
+.rev nav .sep{flex:none;opacity:.45;padding:8px 4px}
 @media(max-width:700px){.rev b{display:none}}
-.rev .cm{background:var(--paper);color:var(--ink);border:0;border-radius:var(--pill);padding:7px 14px;cursor:pointer;white-space:nowrap}
-.rev .cm.on{background:var(--sage)}
+.rev .cm{flex:none;background:var(--papel);color:var(--vino);border:0;border-radius:var(--pill);padding:7px 14px;cursor:pointer;white-space:nowrap}
+.rev .cm.on{background:var(--malva)}
 
 /* cabecera del sitio */
-.strip{background:var(--lime);font-size:13px;color:var(--ink)}
-.strip .wrap{display:flex;gap:18px;justify-content:space-between;align-items:center;min-height:38px;flex-wrap:wrap}
-.strip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:8px;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,62,23,.45)}70%{box-shadow:0 0 0 9px rgba(15,62,23,0)}100%{box-shadow:0 0 0 0 rgba(15,62,23,0)}}
-.hdr{position:sticky;top:52px;z-index:50;background:rgba(255,254,252,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:padding .3s}
-.hdr .wrap{display:flex;align-items:center;gap:18px;min-height:74px;transition:min-height .3s}
-.hdr.shrink .wrap{min-height:60px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:300 30px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
-.logo svg{width:30px;height:30px}
-.menu{display:flex;gap:2px;margin:0 auto}
-.menu a{color:var(--char);text-decoration:none;font-size:14px;padding:8px 11px;border-radius:var(--r-nav);white-space:nowrap;transition:background .25s}
-.menu a:hover,.menu a.on{background:var(--lime);color:var(--ink)}
-.burger{display:none;margin-left:auto;background:var(--lime);border:0;border-radius:var(--r-nav);width:44px;height:44px;cursor:pointer}
-.burger svg{stroke:var(--ink)}
-@media(max-width:1080px){
-  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);flex-direction:column;padding:14px var(--gut) 21px;border-bottom:1px solid var(--line)}
+.strip{background:var(--piedra);font-size:13px;color:var(--vino)}
+.strip .wrap{display:flex;gap:6px 18px;justify-content:space-between;align-items:center;min-height:38px;flex-wrap:wrap;padding-block:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vino);margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(86,0,13,.45)}70%{box-shadow:0 0 0 9px rgba(86,0,13,0)}100%{box-shadow:0 0 0 0 rgba(86,0,13,0)}}
+.hdr{position:sticky;top:52px;z-index:50;background:rgba(253,251,250,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:14px;min-height:78px;transition:min-height .3s;position:relative}
+.hdr.shrink .wrap{min-height:62px}
+.logo{display:block;flex:none}
+.logo img{height:46px;width:auto;display:block;transition:height .3s}
+.hdr.shrink .logo img{height:38px}
+.menu{display:flex;gap:0;margin:0 auto}
+.mi{position:relative}
+.mi>a{display:flex;align-items:center;gap:4px;color:var(--char);text-decoration:none;font-size:14px;padding:9px 10px;border-radius:var(--r-nav);white-space:nowrap;transition:background .25s}
+.mi>a:hover,.mi>a.on{background:var(--piedra);color:var(--vino)}
+.mi>a .car{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s}
+.dd{position:absolute;left:0;top:100%;min-width:300px;background:var(--papel);border-radius:var(--r);padding:9px;box-shadow:inset 0 0 0 1px var(--line);opacity:0;visibility:hidden;transform:translateY(6px);transition:all .25s var(--ease)}
+.dd a{display:block;padding:10px 12px;border-radius:var(--r-nav);color:var(--char);text-decoration:none;font-size:14px}
+.dd a:hover{background:var(--piedra);color:var(--vino)}
+.mi:hover .dd,.mi:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.mi:hover .car{transform:rotate(180deg)}
+.burger{display:none;margin-left:auto;background:var(--piedra);border:0;border-radius:var(--r-nav);width:44px;height:44px;cursor:pointer}
+.burger svg{stroke:var(--vino)}
+@media(max-width:1120px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--papel);flex-direction:column;padding:14px var(--gut) 21px;border-bottom:1px solid var(--line);max-height:75vh;overflow:auto}
   .menu.open{display:flex}
+  .dd{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 0 6px 14px;min-width:0}
   .burger{display:grid;place-items:center}
   .hdr .btn{display:none}
 }
 
-/* vistas */
 .view{display:none;animation:fade .55s var(--ease)}
 .view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-/* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;padding-top:21px}
-.hero .l{background:var(--lime);border-radius:var(--r);padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
-.hero .r{background:var(--slate);border-radius:var(--r);padding:clamp(21px,3vw,42px);display:grid;gap:14px;align-content:center;position:relative;overflow:hidden}
-.hero .leaf{position:absolute;right:-30px;bottom:-40px;width:240px;opacity:.5;pointer-events:none}
-.sway{transform-origin:20% 100%;animation:sway 7s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.hero .l{background:var(--piedra);border-radius:var(--r);padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero .r{background:var(--plata);border-radius:var(--r);padding:clamp(21px,3vw,42px);display:grid;gap:14px;align-content:center;position:relative;overflow:hidden}
+.deco{position:absolute;pointer-events:none;opacity:.5}
+.drift{animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
-.prev{background:var(--paper);border-radius:var(--r);padding:21px;animation:float 6s ease-in-out infinite}
+.prev{background:var(--papel);border-radius:var(--r);padding:21px;animation:float 6s ease-in-out infinite}
 .prev:nth-child(2){animation-delay:-2s}.prev:nth-child(3){animation-delay:-4s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.prev .k{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.7}
+.prev .k{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--vino);opacity:.75}
 .row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .btns{display:flex;gap:11px;flex-wrap:wrap;margin-top:28px}
-
-/* foto placeholder */
-.ph{border-radius:var(--r);background:var(--mint);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--ink);font-size:13px;min-height:220px}
+.ph{border-radius:var(--r);background:var(--rosa);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--vino);font-size:13px;min-height:220px}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
-.ph span{position:relative;background:var(--paper);border-radius:var(--pill);padding:6px 12px}
-
-/* tabs */
+.ph span{position:relative;background:var(--papel);border-radius:var(--pill);padding:6px 12px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
-/* FAQ */
+
 .faq details{border-bottom:1px solid var(--line);padding:21px 0}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:21px;font:300 clamp(22px,2.6vw,30px)/1.25 var(--serif);color:var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:21px;font:300 clamp(22px,2.6vw,30px)/1.25 var(--serif);color:var(--vino)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-family:var(--sans);font-weight:300;transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin-top:14px;max-width:70ch;animation:fade .4s var(--ease)}
+.faq details p{margin-top:14px;max-width:70ch}
 
-/* formularios */
-label{display:block;font-size:13px;color:var(--ink);margin-bottom:14px}
-input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--sage);border-radius:var(--r-nav);background:var(--paper);color:var(--char);font-size:16px;min-height:44px}
+label{display:block;font-size:13px;color:var(--vino);margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--malva);border-radius:var(--r-nav);background:var(--papel);color:var(--char);font-size:16px;min-height:44px}
 textarea{min-height:110px;resize:vertical}
-.opt{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:var(--r);padding:16px 18px;cursor:pointer;margin:0 0 10px;font-size:15px;color:var(--char);transition:box-shadow .25s}
-.opt input{width:auto;min-height:0;margin:4px 0 0;accent-color:var(--ink)}
-.opt:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--ink)}
-.opt .p{margin-left:auto;color:var(--ink);white-space:nowrap}
-
-/* cotizador */
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--papel);border-radius:var(--r);padding:16px 18px;cursor:pointer;margin:0 0 10px;font-size:15px;color:var(--char);transition:box-shadow .25s}
+.opt input{width:auto;min-height:0;margin:4px 0 0;accent-color:var(--vino)}
+.opt:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--vino)}
+.opt .p{margin-left:auto;color:var(--vino);white-space:nowrap}
 .quote{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:21px;align-items:start}
 @media(max-width:900px){.quote{grid-template-columns:1fr}}
-.total{position:sticky;top:150px}
-.big{font:300 clamp(48px,6vw,64px)/1 var(--serif);color:var(--ink);letter-spacing:-.03em}
-.sum div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(15,62,23,.12);font-size:14px}
-
-/* obituarios */
+.total{position:sticky;top:160px}
+.big{font:300 clamp(48px,6vw,64px)/1 var(--serif);color:var(--vino);letter-spacing:-.03em}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(86,0,13,.12);font-size:14px}
 .obit{cursor:pointer;display:flex;gap:18px;align-items:center;text-align:left;border:0;width:100%;font:inherit;color:inherit}
-.av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font:300 26px var(--serif);color:var(--ink)}
-.c-sage .av{background:var(--paper)}
-.msg{background:var(--paper);border-radius:var(--r);padding:18px 21px;margin-bottom:11px;animation:fade .5s var(--ease)}
-.msg b{color:var(--ink);font-weight:600;font-size:14px}
+.av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--malva);display:grid;place-items:center;font:300 26px var(--serif);color:var(--vino)}
+.c-malva .av{background:var(--papel)}
+.msg{background:var(--papel);border-radius:var(--r);padding:18px 21px;margin-bottom:11px;animation:fade .5s var(--ease)}
+.msg b{color:var(--vino);font-weight:600;font-size:14px}
 
 /* propuesta */
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:28px}
-.kpi div{background:var(--paper);border-radius:var(--r);padding:21px}
-.kpi b{display:block;font:300 40px/1.1 var(--serif);color:var(--ink);letter-spacing:-.01em}
+.toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:21px 0 0}
+.toc a{flex:none;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-top:28px}
+.kpi div{background:var(--papel);border-radius:var(--r);padding:21px}
+.kpi b{display:block;font:300 36px/1.1 var(--serif);color:var(--vino);letter-spacing:-.01em}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.tree>div{background:var(--papel);border-radius:var(--r);padding:18px 18px 12px}
+.tree h4{font:600 15px/1.3 var(--sans);color:var(--vino);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.tree h4 span{font-weight:400;font-size:12px;color:var(--suave)}
+.tree ul{list-style:none;margin:0;padding:0;font-size:13px}
+.tree li{padding:5px 0 5px 14px;border-top:1px solid var(--line);position:relative}
+.tree li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:1px;background:var(--vino)}
+.pg{background:var(--papel);border-radius:var(--r);margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.pg summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 21px}
+.pg summary::-webkit-details-marker{display:none}
+.pg summary .code{font:600 13px var(--sans);color:var(--papel);background:var(--vino);border-radius:var(--r-nav);text-align:center;padding:6px 0}
+.pg summary h3{font-size:24px;line-height:1.2}
+.pg summary small{display:block;color:var(--suave);font-size:13px}
+.pg summary::after{content:"+";font-size:22px;color:var(--vino);transition:transform .3s}
+.pg[open] summary::after{transform:rotate(45deg)}
+.pg .body{padding:0 21px 21px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.pg .body>div{background:var(--piedra);border-radius:var(--r);padding:18px}
+.pg .body h5{font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--vino);margin:0 0 8px}
+.pg .body ul{margin:0;padding-left:18px;font-size:14px}
+.pg .body li{margin:3px 0}
+.btnchip{display:inline-block;background:var(--vino);color:var(--papel);border-radius:var(--r-nav);padding:3px 9px;font-size:12px;margin:2px 2px 2px 0;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--vino);font-size:12px;letter-spacing:.04em}
+.tech .card{display:flex;flex-direction:column}
+.status{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .steps{display:grid;gap:10px}
 .step{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
-.bar{height:44px;border-radius:var(--r-nav);background:var(--sage);display:flex;align-items:center;padding:0 14px;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:44px;border-radius:var(--r-nav);display:flex;align-items:center;padding:0 14px;font-size:14px;color:var(--vino);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.step{grid-template-columns:1fr}.bar{margin-left:0!important;width:100%!important;white-space:normal;height:auto;padding:10px 14px}}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
 .sw div{width:96px}
 .sw i{display:block;height:64px;border-radius:var(--r);margin-bottom:6px;box-shadow:inset 0 0 0 1px var(--line)}
 .sw small{font-size:12px;display:block;line-height:1.35}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--ink);font-size:13px}
-.price{font:300 clamp(56px,8vw,96px)/1 var(--serif);color:var(--ink);letter-spacing:-.03em}
-.chk li::before{content:"✓";background:none;width:auto;height:auto;margin-top:0;color:var(--ink)}
-.no li::before{content:"–";background:none;width:auto;height:auto;margin-top:0;color:var(--ink)}
+.price{font:300 clamp(56px,8vw,96px)/1 var(--serif);color:var(--vino);letter-spacing:-.03em}
+.chk li::before{content:"✓";background:none;width:auto;height:auto;margin-top:0;color:var(--vino)}
+.no li::before{content:"–";background:none;width:auto;height:auto;margin-top:0;color:var(--vino)}
 .todo{counter-reset:t}
 .todo li{counter-increment:t}
-.todo li::before{content:counter(t);background:var(--ink);color:var(--paper);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:0}
+.todo li::before{content:counter(t);background:var(--vino);color:var(--papel);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:0}
+.mk{text-decoration:none;color:inherit;display:block;padding:0;overflow:hidden}
+.mk .thumb{height:150px;display:flex;align-items:flex-end;padding:18px;position:relative;overflow:hidden}
+.mk .thumb i{position:absolute;inset:18px 18px auto;height:10px;border-radius:5px;background:var(--papel);opacity:.8}
+.mk .thumb i+i{top:38px;width:45%;height:26px;border-radius:6px;background:var(--vino);opacity:.85}
+.mk .thumb i+i+i{top:74px;width:60%;height:8px;background:var(--papel);opacity:.8}
+.mk .txt{padding:18px 21px 21px}
 
-/* pie */
-footer{background:var(--sage);margin-top:var(--sec)}
+footer{background:var(--malva);margin-top:var(--sec)}
 footer .wrap{padding-top:70px;padding-bottom:42px}
-footer a{color:var(--ink);text-decoration:none;display:block;padding:4px 0;font-size:14px}
+footer a{color:var(--vino);text-decoration:none;display:block;padding:4px 0;font-size:14px}
 footer a:hover{text-decoration:underline}
-
-/* whatsapp flotante */
-.wa{position:fixed;right:21px;bottom:21px;z-index:70;background:var(--ink);color:var(--paper);border-radius:var(--pill);padding:14px 20px 14px 16px;display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;transition:transform .3s var(--ease)}
+.wa{position:fixed;right:21px;bottom:21px;z-index:70;background:var(--vino);color:var(--papel);border-radius:var(--pill);padding:14px 20px 14px 16px;display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;transition:transform .3s var(--ease)}
 .wa:hover{transform:scale(1.04)}
 .wa svg{width:22px;height:22px}
 
-/* comentar */
 [data-c]{position:relative}
-.cbtn{position:absolute;top:10px;right:10px;z-index:5;background:var(--ink);color:var(--paper);border:0;border-radius:var(--pill);padding:6px 12px;font-size:12px;cursor:pointer;display:none}
+.cbtn{position:absolute;top:10px;right:10px;z-index:5;background:var(--vino);color:var(--papel);border:0;border-radius:var(--pill);padding:6px 12px;font-size:12px;cursor:pointer;display:none}
 body.commenting .cbtn{display:inline-block}
-body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4px}
+body.commenting [data-c]{outline:1px dashed rgba(86,0,13,.35);outline-offset:4px}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media print{h2,h3,.eyebrow,.lead{break-after:avoid}.wrap>.grid,.tech .grid{break-inside:avoid}#p-anexo .grid{display:none}.rev,.toc,.cbtn,.wa,#site{display:none!important}.rv{opacity:1;transform:none}.card,.pg,.tree>div{break-inside:avoid}.view{animation:none}body{background:#fff}}
 </style>
 </head>
 <body>
 
-<!-- Barra de revisión: no es parte del sitio -->
 <div class="rev">
   <div class="wrap">
     <b>Memopaz · Propuesta</b>
@@ -221,67 +247,95 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
   </div>
 </div>
 
-<!-- ============ PROPUESTA ============ -->
+<!-- ======================= PROPUESTA ======================= -->
 <section class="view" id="v-propuesta">
   <div class="wrap" style="padding-top:42px">
-    <div class="card c-lime" data-c="P1" style="position:relative;overflow:hidden">
-      <span class="eyebrow">Propuesta de sitio web · 15 de diciembre de 2026</span>
-      <h1 class="d-xl" style="max-width:15ch">Un sitio sereno y útil para las familias que acuden a Memopaz</h1>
-      <p class="lead" style="margin-top:21px">Proponemos un sitio WordPress a medida, con atención inmediata 24/7 a un toque, obituarios con condolencias, un cotizador en línea que considera el auxilio funeral del IESS y una sección bilingüe para extranjeros. El cliente actualiza textos, fotos, obituarios y blog desde el panel sin romper el diseño.</p>
-      <div class="kpi">
-        <div><b>$300 + IVA</b><span class="small">Inversión total · $345,00 con IVA 15 %</span></div>
-        <div><b>4 semanas</b><span class="small">Desde la aprobación y entrega de contenidos</span></div>
-        <div><b>10 secciones</b><span class="small">Según la estructura enviada por Memopaz</span></div>
-        <div><b>3 por confirmar</b><span class="small">Hosting, dominio y correo de formularios</span></div>
+    <div class="card c-piedra" data-c="P1" style="position:relative;overflow:hidden">
+      <div class="row" style="align-items:flex-start;margin-bottom:28px">
+        <img src="assets/logo-memopaz.png" alt="Memopaz" style="height:64px;width:auto">
+        <span class="small muted">Propuesta de sitio web · 15 de diciembre de 2026</span>
       </div>
-      <div class="btns"><a class="btn" href="#inicio">Ver el mockup del sitio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#p-inversion">Ir a la inversión</a></div>
-      <svg class="leaf" viewBox="0 0 200 260" style="position:absolute;right:-20px;top:-10px;width:220px;opacity:.55"><use href="#branch"/></svg>
+      <h1 class="d-xl" style="max-width:17ch">Un sitio sereno y útil para las familias que acuden a Memopaz</h1>
+      <p class="lead" style="margin-top:21px">Sitio WordPress a medida con atención 24/7 a un toque, obituarios con condolencias, cotizador en línea con consulta del auxilio funeral del IESS y una sección bilingüe para extranjeros. Memopaz actualiza textos, fotos, precios, obituarios y blog desde el panel sin romper el diseño.</p>
+      <div class="kpi">
+        <div><b>$300 + IVA</b><span class="small">Total $345,00 con IVA 15 %</span></div>
+        <div><b>4 semanas</b><span class="small">Desde anticipo y contenidos</span></div>
+        <div><b>9 menús</b><span class="small">4 con submenú · 16 enlaces internos</span></div>
+        <div><b>17 páginas</b><span class="small">+ 2 plantillas dinámicas (obituario y artículo)</span></div>
+        <div><b>3 pendientes</b><span class="small">Hosting, dominio y correo</span></div>
+      </div>
+      <div class="btns"><a class="btn" href="#inicio">Ver los mockups <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#p-inversion">Ir a la inversión</a></div>
+      <svg class="deco" viewBox="0 0 300 200" style="right:-30px;bottom:-20px;width:340px"><use href="#hills"/></svg>
     </div>
+    <nav class="toc" id="toc"></nav>
   </div>
 
-  <div class="wrap sec">
+  <div class="wrap sec" id="p-objetivo">
     <div class="grid g2">
-      <div class="rv" data-c="P2">
-        <span class="eyebrow">Objetivo</span>
-        <h2 class="d-lg">Que una familia en duelo encuentre ayuda en menos de un minuto</h2>
-      </div>
+      <div class="rv" data-c="P2"><span class="eyebrow">1 · Objetivo</span><h2 class="d-lg">Que una familia en duelo encuentre ayuda en menos de un minuto</h2></div>
       <div class="rv">
-        <p class="lead">Quien visita el sitio de una funeraria suele estar en un momento difícil. Por eso el diseño prioriza tres cosas: contacto inmediato (llamada y WhatsApp siempre visibles), información clara de servicios y precios referenciales, y un tono cálido y respetuoso.</p>
+        <p class="lead">Quien visita el sitio de una funeraria suele estar en un momento difícil. El diseño prioriza contacto inmediato (llamada y WhatsApp siempre visibles), información clara de servicios y precios referenciales, y un tono cálido y respetuoso.</p>
         <ul class="list">
           <li>Generar contactos y cotizaciones por WhatsApp y formulario.</li>
-          <li>Vender planes de asistencia exequial prepagada (individual, familias, corporativo y expatriados).</li>
-          <li>Ser el punto de referencia para obituarios y condolencias de la comunidad.</li>
-          <li>Posicionar en Google búsquedas como “funeraria 24 horas”, “cremación” y “repatriación de restos”.</li>
+          <li>Vender planes de asistencia exequial prepagada: individual, familias, corporativos y expatriados.</li>
+          <li>Ser el punto de referencia de la comunidad para obituarios y condolencias.</li>
+          <li>Aparecer en Google con búsquedas como “funeraria 24 horas”, “cremación” o “repatriación de restos”.</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <div class="wrap" data-c="P3">
-    <span class="eyebrow">Mapa del sitio</span>
-    <h2 class="d-lg" style="margin-bottom:28px">Diez secciones, tal como las pidió Memopaz</h2>
-    <div class="grid g3" id="sitemap"></div>
+  <div class="wrap" id="p-menus">
+    <div class="card c-rosa" data-c="P3">
+      <span class="eyebrow">2 · Arquitectura y menús</span>
+      <h2 class="d-lg" style="max-width:22ch">9 menús principales, 4 con submenú</h2>
+      <p class="lead" style="margin:14px 0 28px">El menú principal va en la cabecera de todas las páginas, junto al botón fijo “Emergencia 24/7”. En celular se convierte en un menú desplegable con los submenús abiertos.</p>
+      <div class="tree" id="tree"></div>
+      <div class="grid g3" style="margin-top:21px">
+        <div class="card c-papel" style="padding:21px"><h3 class="d-sm">Barra superior</h3><p class="small" style="margin:6px 0 0">Aviso “Atención inmediata 24/7” animado y teléfono para llamar con un toque.</p></div>
+        <div class="card c-papel" style="padding:21px"><h3 class="d-sm">Menú del pie</h3><p class="small" style="margin:6px 0 0">4 columnas: marca, servicios, Memopaz y contacto, con redes sociales y política de privacidad.</p></div>
+        <div class="card c-papel" style="padding:21px"><h3 class="d-sm">Botón flotante</h3><p class="small" style="margin:6px 0 0">WhatsApp fijo en la esquina de todas las páginas, con un mensaje ya escrito.</p></div>
+      </div>
+    </div>
   </div>
 
-  <div class="wrap sec">
-    <div class="card c-slate" data-c="P4">
-      <span class="eyebrow">Funciones dinámicas</span>
+  <div class="wrap sec" id="p-paginas" data-c="P4">
+    <span class="eyebrow">3 · Desarrollo por página</span>
+    <h2 class="d-lg" style="max-width:22ch">Cada página y subpágina, con sus secciones y botones</h2>
+    <p class="lead" style="margin:14px 0 28px">El código de cada página (I, N, S1…) sirve para pedir cambios: “código → cambio”. Toque una página para ver su desarrollo.</p>
+    <div id="pages"></div>
+  </div>
+
+  <div class="wrap" id="p-botones">
+    <div class="card c-piedra" data-c="P5">
+      <span class="eyebrow">4 · Botones y formularios</span>
+      <h2 class="d-lg" style="margin-bottom:21px">Qué hace cada botón</h2>
+      <div style="overflow-x:auto"><table id="btnTable"></table></div>
+      <h3 class="d-md" style="margin:42px 0 14px">Formularios</h3>
+      <div style="overflow-x:auto"><table id="formTable"></table></div>
+      <p class="note" style="margin-top:14px">Todos los formularios llevan protección antispam, aviso de privacidad y una copia al correo de respaldo del sitio.</p>
+    </div>
+  </div>
+
+  <div class="wrap sec" id="p-funciones">
+    <div class="card c-plata" data-c="P6">
+      <span class="eyebrow">5 · Funciones dinámicas</span>
       <h2 class="d-lg" style="margin-bottom:28px;max-width:20ch">Lo que hace que el sitio se sienta vivo</h2>
       <div class="grid g3" id="features"></div>
     </div>
   </div>
 
-  <div class="wrap" data-c="P5">
+  <div class="wrap" id="p-linea" data-c="P7">
     <div class="grid g2">
       <div>
-        <span class="eyebrow">Línea gráfica</span>
-        <h2 class="d-lg">Un invernadero sobre papel crema</h2>
-        <p class="lead" style="margin-top:18px">Verdes botánicos y un azul pizarra sobre fondo crema transmiten calma, naturaleza y renovación, lejos del negro y morado típicos del sector. Títulos en serif ligera (Cormorant Garamond 300) y textos en sans humanista (Inter). Superficies planas, sin sombras, con esquinas suaves de 14 px.</p>
-        <p class="note">Esta es una propuesta de dirección visual. Se adapta al logotipo y colores de Memopaz si el cliente lo prefiere.</p>
+        <span class="eyebrow">6 · Línea gráfica</span>
+        <h2 class="d-lg">El vino de Memopaz sobre piedra clara</h2>
+        <p class="lead" style="margin-top:18px">La paleta sale del logotipo: el vino como único color fuerte para títulos y botones, y tonos piedra, rosa ceniza, malva y gris plata para los paneles. Títulos en serif ligera (Cormorant Garamond), que acompaña las letras del logo, y textos en Inter. Superficies planas, sin sombras, con esquinas suaves de 14 px.</p>
+        <p class="note">Las colinas, el sol y el camino del logotipo inspiran las ilustraciones de fondo.</p>
       </div>
       <div>
         <div class="sw" id="swatches"></div>
-        <div class="card c-lime" style="margin-top:21px">
+        <div class="card c-piedra" style="margin-top:21px">
           <div class="d-lg">Con serenidad y respeto</div>
           <p class="muted" style="margin:10px 0 0">Cormorant Garamond 300 · títulos</p>
           <p style="margin:0">Inter 400 · textos, menús y botones</p>
@@ -290,72 +344,84 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
     </div>
   </div>
 
-  <div class="wrap sec">
-    <div class="grid g2">
-      <div class="card c-mint" data-c="P6">
-        <span class="eyebrow">Qué incluye</span>
-        <ul class="list chk" id="incl"></ul>
-      </div>
-      <div class="card c-paper" data-c="P7" style="box-shadow:inset 0 0 0 1px var(--line)">
-        <span class="eyebrow">Qué no incluye (se cotiza aparte)</span>
-        <ul class="list no" id="excl"></ul>
-      </div>
+  <div class="wrap sec tech" id="p-tecnico" data-c="P8">
+    <span class="eyebrow">7 · Detalles técnicos</span>
+    <h2 class="d-lg" style="margin-bottom:28px;max-width:22ch">Hosting, dominio y correo</h2>
+    <div class="grid g3" id="tech"></div>
+    <div class="card c-piedra" style="margin-top:21px">
+      <h3 class="d-md" style="margin-bottom:14px">Tecnología del sitio</h3>
+      <div class="grid g2"><ul class="list" id="stack1"></ul><ul class="list" id="stack2"></ul></div>
+      <p class="note" style="margin-top:14px">Sin licencias de pago: todos los complementos son gratuitos. Ni el cliente ni el sitio dependen de suscripciones.</p>
     </div>
   </div>
 
-  <div class="wrap" data-c="P8">
-    <span class="eyebrow">Por confirmar con el cliente</span>
-    <h2 class="d-lg" style="margin-bottom:28px">Antes de empezar necesitamos definir</h2>
-    <div class="grid g3" id="pend"></div>
-  </div>
-
-  <div class="wrap sec" data-c="P9">
-    <span class="eyebrow">Cronograma</span>
-    <h2 class="d-lg" style="margin-bottom:28px">Cuatro semanas, con aprobación en cada paso</h2>
-    <div class="steps" id="steps"></div>
-    <p class="note" style="margin-top:14px">El plazo corre desde el anticipo y la entrega de contenidos (textos, fotos y precios). Incluye dos rondas de cambios sobre el prototipo y una sobre el sitio publicado.</p>
-  </div>
-
-  <div class="wrap" id="p-inversion">
-    <div class="card c-sage" data-c="P10">
-      <div class="grid g2" style="align-items:center">
-        <div>
-          <span class="eyebrow">Inversión</span>
-          <div class="price">$300<span style="font-size:.4em"> + IVA</span></div>
-          <p class="lead" style="margin-top:14px">Total con IVA 15 %: <b>$345,00</b>. Pago único por diseño y desarrollo del sitio.</p>
-        </div>
-        <table>
-          <tr><th>Concepto</th><th>Valor</th></tr>
-          <tr><td>Diseño y desarrollo del sitio web (10 secciones)</td><td>$300,00</td></tr>
-          <tr><td>IVA 15 %</td><td>$45,00</td></tr>
-          <tr><td><b>Total</b></td><td><b>$345,00</b></td></tr>
-          <tr><td>Anticipo para iniciar (50 %)</td><td>$172,50</td></tr>
-          <tr><td>Saldo a la publicación (50 %)</td><td>$172,50</td></tr>
-          <tr><td>Hosting y dominio</td><td>Por confirmar · los paga el cliente</td></tr>
-        </table>
-      </div>
-      <p class="note" style="margin-top:21px">Propuesta válida por 15 días. Los valores de hosting, dominio y correos dependen del proveedor que elija Memopaz o del que ya tenga contratado.</p>
+  <div class="wrap" id="p-alcance">
+    <div class="grid g2">
+      <div class="card c-rosa" data-c="P9"><span class="eyebrow">8 · Qué incluye</span><ul class="list chk" id="incl"></ul></div>
+      <div class="card c-papel" data-c="P10" style="box-shadow:inset 0 0 0 1px var(--line)"><span class="eyebrow">Qué no incluye (se cotiza aparte)</span><ul class="list no" id="excl"></ul></div>
     </div>
   </div>
 
   <div class="wrap sec" data-c="P11">
-    <span class="eyebrow">Próximos pasos</span>
+    <span class="eyebrow">9 · Contenidos que entrega Memopaz</span>
+    <h2 class="d-lg" style="margin-bottom:28px">Para llenar el sitio necesitamos</h2>
+    <div class="grid g3" id="pend"></div>
+  </div>
+
+  <div class="wrap" id="p-cronograma" data-c="P12">
+    <span class="eyebrow">10 · Cronograma</span>
+    <h2 class="d-lg" style="margin-bottom:28px">Cuatro semanas, con aprobación en cada paso</h2>
+    <div class="steps" id="steps"></div>
+    <p class="note" style="margin-top:14px">El plazo corre desde el anticipo y la entrega de contenidos. Incluye dos rondas de cambios sobre el prototipo y una sobre el sitio publicado.</p>
+  </div>
+
+  <div class="wrap sec" id="p-inversion">
+    <div class="card c-malva" data-c="P13">
+      <div class="grid g2" style="align-items:center">
+        <div>
+          <span class="eyebrow">11 · Inversión</span>
+          <div class="price">$300<span style="font-size:.4em"> + IVA</span></div>
+          <p class="lead" style="margin-top:14px">Total con IVA 15 %: <b>$345,00</b>. Pago único por diseño y desarrollo.</p>
+        </div>
+        <table>
+          <tr><th>Concepto</th><th>Valor</th></tr>
+          <tr><td>Diseño y desarrollo del sitio web</td><td>$300,00</td></tr>
+          <tr><td>IVA 15 %</td><td>$45,00</td></tr>
+          <tr><td><b>Total</b></td><td><b>$345,00</b></td></tr>
+          <tr><td>Anticipo para iniciar (50 %)</td><td>$172,50</td></tr>
+          <tr><td>Saldo a la publicación (50 %)</td><td>$172,50</td></tr>
+          <tr><td>Hosting, dominio y correos</td><td>Por confirmar · a cargo del cliente</td></tr>
+        </table>
+      </div>
+      <p class="note" style="margin-top:21px">Propuesta válida por 15 días. El costo de hosting, dominio y correos depende del proveedor que elija Memopaz o del que ya tenga contratado.</p>
+    </div>
+  </div>
+
+  <div class="wrap" data-c="P14">
+    <span class="eyebrow">12 · Próximos pasos</span>
     <h2 class="d-lg" style="margin-bottom:21px">Para arrancar</h2>
     <ol class="list todo" style="max-width:760px">
-      <li>Memopaz revisa esta propuesta y el mockup, y deja sus comentarios.</li>
-      <li>Confirmamos hosting, dominio y el correo que recibirá los formularios.</li>
-      <li>Anticipo del 50 % y entrega de contenidos: reseña histórica, fotos, precios del cotizador y datos de contacto.</li>
+      <li>Memopaz revisa la propuesta y los mockups, y deja sus comentarios por código.</li>
+      <li>Confirmamos hosting y dominio, y definimos el correo que recibirá formularios y landings.</li>
+      <li>Anticipo del 50 % y entrega de contenidos.</li>
       <li>Ajustamos el prototipo y, con su aprobación, construimos y publicamos el sitio.</li>
     </ol>
   </div>
+
+  <div class="wrap sec" id="p-anexo" data-c="P15">
+    <span class="eyebrow">Anexo · Mockups</span>
+    <h2 class="d-lg" style="margin-bottom:14px">Así se vería el sitio</h2>
+    <p class="lead" style="margin-bottom:28px">Los mockups son navegables: los botones, el cotizador, los obituarios y el cambio de idioma funcionan. Los datos y precios son de ejemplo.</p>
+    <div class="grid g4" id="mocks"></div>
+  </div>
 </section>
 
-<!-- ============ SITIO (MOCKUP) ============ -->
+<!-- ======================= SITIO (MOCKUP) ======================= -->
 <div id="site" hidden>
   <div class="strip"><div class="wrap"><span><span class="dot"></span>Atención inmediata 24/7 · sala y domicilio</span><span>Llámenos: 0999 000 000 <span class="muted">(número de ejemplo)</span></span></div></div>
   <header class="hdr" id="hdr">
-    <div class="wrap" style="position:relative">
-      <a class="logo" href="#inicio"><svg viewBox="0 0 40 40"><use href="#mark"/></svg>Memopaz</a>
+    <div class="wrap">
+      <a class="logo" href="#inicio"><img src="assets/logo-memopaz.png" alt="Memopaz"></a>
       <nav class="menu" id="menu"></nav>
       <a class="btn" href="#contacto">Emergencia 24/7</a>
       <button class="burger" id="burger" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -374,12 +440,12 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
             <a class="btn btn--lg" href="#contacto">Necesito ayuda ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn btn--ghost btn--lg" href="#cotizador">Cotizar un servicio</a>
           </div>
-          <svg class="leaf" viewBox="0 0 200 260"><g class="sway"><use href="#branch"/></g></svg>
+          <svg class="deco drift" viewBox="0 0 300 200" style="right:-40px;bottom:-30px;width:320px"><use href="#hills"/></svg>
         </div>
         <div class="r">
-          <div class="prev"><div class="row"><span class="k">Obituario de hoy</span><span class="pill" style="background:var(--lime)">Velación 10:00</span></div><div class="d-sm" style="color:var(--ink);margin-top:10px">Elena María Ríos Vega</div><div class="small muted">1941 – 2026 · Sala Los Olivos</div></div>
-          <div class="prev"><span class="k">Cotizador en línea</span><div class="row" style="margin-top:8px"><span class="small">Velación completa con cremación</span><b style="font:300 30px var(--serif);color:var(--ink)">$1.650</b></div><div class="small muted">¿Afiliado al IESS? Le ayudamos con el auxilio funeral</div></div>
-          <div class="prev"><span class="k">Plan familias</span><div class="row" style="margin-top:8px"><span class="small">Protección para hasta 6 personas</span><b style="font:300 30px var(--serif);color:var(--ink)">$15<span class="small">/mes</span></b></div></div>
+          <div class="prev"><div class="row"><span class="k">Obituario de hoy</span><span class="pill" style="background:var(--piedra)">Velación 10:00</span></div><div class="d-sm" style="color:var(--vino);margin-top:10px">Elena María Ríos Vega</div><div class="small muted">1941 – 2026 · Sala Los Olivos</div></div>
+          <div class="prev"><span class="k">Cotizador en línea</span><div class="row" style="margin-top:8px"><span class="small">Velación completa con cremación</span><b style="font:300 30px var(--serif);color:var(--vino)">$1.650</b></div><div class="small muted">¿Afiliado al IESS? Le ayudamos con el auxilio funeral</div></div>
+          <div class="prev"><span class="k">Plan familias</span><div class="row" style="margin-top:8px"><span class="small">Protección para hasta 6 personas</span><b style="font:300 30px var(--serif);color:var(--vino)">$15<span class="small">/mes</span></b></div></div>
           <p class="note" style="margin:0">Datos y precios de ejemplo</p>
         </div>
       </div>
@@ -394,7 +460,7 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
     </div>
 
     <div class="wrap">
-      <div class="card c-sage rv" data-c="I3">
+      <div class="card c-malva rv" data-c="I3">
         <div class="grid g2" style="align-items:center">
           <div>
             <span class="eyebrow">Asistencia exequial prepagada</span>
@@ -408,7 +474,7 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
     </div>
 
     <div class="wrap sec">
-      <div class="card c-slate rv" data-c="I4">
+      <div class="card c-plata rv" data-c="I4">
         <div class="grid g2" style="align-items:center">
           <div>
             <span class="eyebrow">Service for foreigners · Servicio a extranjeros</span>
@@ -416,7 +482,7 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
             <p class="lead" style="margin-top:14px">Asesoría bilingüe, trámites consulares y traslados internacionales de cuerpos y cenizas. <i>Bilingual guidance, consular paperwork and international repatriation.</i></p>
             <a class="btn" href="#extranjeros">Conocer el servicio / Learn more</a>
           </div>
-          <div class="ph" style="background:var(--paper)"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><use href="#globe"/></svg></div>
+          <div class="ph" style="background:var(--papel)"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><use href="#globe"/></svg></div>
         </div>
       </div>
     </div>
@@ -431,51 +497,32 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
 
     <div class="wrap sec">
       <div class="grid g2 rv" data-c="I6">
-        <div class="card c-lime">
-          <span class="eyebrow">Apoyo al duelo</span>
-          <h2 class="d-md">No tiene que atravesarlo solo</h2>
-          <p style="margin-top:14px">Talleres gratuitos y orientación psicológica para familias que atraviesan una pérdida.</p>
-          <a class="btn" href="#duelo">Ver talleres</a>
-        </div>
-        <div class="card c-mint">
-          <span class="eyebrow">Asesoría legal</span>
-          <h2 class="d-md">Le guiamos en cada trámite</h2>
-          <p style="margin-top:14px">Posesión efectiva, declaraciones juramentadas y gestiones en el Registro Civil y el camposanto.</p>
-          <a class="btn btn--ghost" href="#servicios" data-tab="legal">Ver asesoría legal</a>
-        </div>
+        <div class="card c-piedra"><span class="eyebrow">Apoyo al duelo</span><h2 class="d-md">No tiene que atravesarlo solo</h2><p style="margin-top:14px">Talleres gratuitos y orientación psicológica para familias que atraviesan una pérdida.</p><a class="btn" href="#duelo">Ver talleres</a></div>
+        <div class="card c-rosa"><span class="eyebrow">Asesoría legal</span><h2 class="d-md">Le guiamos en cada trámite</h2><p style="margin-top:14px">Posesión efectiva, declaraciones juramentadas y gestiones en el Registro Civil y el camposanto.</p><a class="btn btn--ghost" href="#servicios" data-tab="legal">Ver asesoría legal</a></div>
       </div>
     </div>
 
-    <div class="wrap faq" data-c="I7">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <div id="faq"></div>
-    </div>
+    <div class="wrap faq" data-c="I7"><span class="eyebrow">Preguntas frecuentes</span><div id="faq"></div></div>
   </section>
 
   <!-- NOSOTROS -->
   <section class="view" id="v-nosotros">
     <div class="wrap" style="padding-top:42px">
-      <div class="card c-lime" data-c="N1"><span class="eyebrow">Quiénes somos</span><h1 class="d-xl" style="max-width:20ch">Una historia dedicada a honrar la vida</h1><p class="lead" style="margin-top:21px">Aquí irá la reseña histórica de Memopaz: cómo nació, quiénes la fundaron y los valores que la guían.</p><p class="note">Texto pendiente: lo entrega Memopaz.</p></div>
+      <div class="card c-piedra" data-c="N1" style="position:relative;overflow:hidden"><span class="eyebrow">Quiénes somos</span><h1 class="d-xl" style="max-width:20ch">Una historia dedicada a honrar la vida</h1><p class="lead" style="margin-top:21px">Aquí irá la reseña histórica de Memopaz: cómo nació, quiénes la fundaron y los valores que la guían.</p><p class="note">Texto pendiente: lo entrega Memopaz.</p><svg class="deco" viewBox="0 0 300 200" style="right:-30px;bottom:-30px;width:300px"><use href="#hills"/></svg></div>
     </div>
-    <div class="wrap sec" data-c="N2">
-      <span class="eyebrow">Nuestra trayectoria</span>
-      <h2 class="d-lg" style="margin-bottom:28px">Línea de tiempo</h2>
-      <div class="grid g4" id="timeline"></div>
-      <p class="note" style="margin-top:14px">Los hitos se completan con la información que entregue Memopaz.</p>
-    </div>
+    <div class="wrap sec" data-c="N2"><span class="eyebrow">Nuestra trayectoria</span><h2 class="d-lg" style="margin-bottom:28px">Línea de tiempo</h2><div class="grid g4" id="timeline"></div><p class="note" style="margin-top:14px">Los hitos se completan con la información que entregue Memopaz.</p></div>
     <div class="wrap" data-c="N3">
-      <span class="eyebrow">Instalaciones</span>
-      <h2 class="d-lg" style="margin-bottom:28px">Espacios pensados para la calma</h2>
+      <span class="eyebrow">Instalaciones</span><h2 class="d-lg" style="margin-bottom:28px">Espacios pensados para la calma</h2>
       <div class="grid g3">
         <div class="ph rv" style="min-height:280px"><svg viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice"><use href="#room"/></svg><span>Foto · Salas de velación</span></div>
-        <div class="ph rv" style="min-height:280px;background:var(--sage)"><svg viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice"><use href="#room"/></svg><span>Foto · Capilla</span></div>
-        <div class="ph rv" style="min-height:280px;background:var(--slate)"><svg viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice"><use href="#room"/></svg><span>Foto · Cafetería y jardín</span></div>
+        <div class="ph rv" style="min-height:280px;background:var(--malva)"><svg viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice"><use href="#room"/></svg><span>Foto · Capilla</span></div>
+        <div class="ph rv" style="min-height:280px;background:var(--plata)"><svg viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice"><use href="#room"/></svg><span>Foto · Cafetería y jardín</span></div>
       </div>
     </div>
     <div class="wrap sec">
       <div class="grid g2" data-c="N4">
-        <div class="card c-mint"><span class="eyebrow">Nuestro personal</span><h2 class="d-md">Un equipo humano y profesional</h2><p style="margin-top:14px">Presentación del equipo: asesores, personal de sala, conductores y equipo de apoyo al duelo, con foto y cargo.</p><div class="row" style="justify-content:flex-start;margin-top:14px" id="team"></div></div>
-        <div class="card c-slate"><span class="eyebrow">Ubicación</span><h2 class="d-md">Visítenos</h2><p style="margin-top:14px">Dirección y horario de atención (por confirmar). Mapa de Google integrado en el sitio final.</p><div class="ph" style="background:var(--paper);min-height:200px"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><use href="#map"/></svg><span>Mapa de Google</span></div></div>
+        <div class="card c-rosa"><span class="eyebrow">Nuestro personal</span><h2 class="d-md">Un equipo humano y profesional</h2><p style="margin-top:14px">Asesores, personal de sala, conductores y equipo de apoyo al duelo, con foto y cargo.</p><div class="row" style="justify-content:flex-start;margin-top:14px" id="team"></div></div>
+        <div class="card c-plata"><span class="eyebrow">Ubicación</span><h2 class="d-md">Visítenos</h2><p style="margin-top:14px">Dirección y horario (por confirmar). Mapa de Google con botón “Cómo llegar”.</p><div class="ph" style="background:var(--papel);min-height:200px"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><use href="#map"/></svg><span>Mapa de Google</span></div></div>
       </div>
     </div>
   </section>
@@ -483,9 +530,9 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
   <!-- SERVICIOS -->
   <section class="view" id="v-servicios">
     <div class="wrap" style="padding-top:42px">
-      <div class="card c-lime" data-c="S1"><span class="eyebrow">Servicios</span><h1 class="d-xl" style="max-width:20ch">Le acompañamos en cada paso</h1><p class="lead" style="margin-top:21px">Desde la atención de emergencia hasta los trámites finales, todo con un solo equipo.</p></div>
+      <div class="card c-piedra" data-c="S0"><span class="eyebrow">Servicios</span><h1 class="d-xl" style="max-width:20ch">Le acompañamos en cada paso</h1><p class="lead" style="margin-top:21px">Desde la atención de emergencia hasta los trámites finales, todo con un solo equipo. Cada servicio tiene su propia subpágina.</p></div>
       <div class="tabs" id="svcTabs"></div>
-      <div id="svcBody" data-c="S2"></div>
+      <div id="svcBody" data-c="S1"></div>
     </div>
   </section>
 
@@ -500,18 +547,15 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
           <p class="lead" style="margin-top:21px" data-t="e_p"></p>
           <div class="btns"><a class="btn btn--lg" href="#contacto" data-t="e_cta"></a></div>
         </div>
-        <div class="r"><div class="ph" style="background:var(--paper);min-height:320px"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><use href="#globe"/></svg></div></div>
+        <div class="r"><div class="ph" style="background:var(--papel);min-height:320px"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><use href="#globe"/></svg></div></div>
       </div>
     </div>
-    <div class="wrap sec" data-c="E2">
-      <span class="eyebrow" data-t="e_s_eye"></span>
-      <div class="grid g4" id="extList" style="margin-top:21px"></div>
-    </div>
+    <div class="wrap sec" data-c="E2"><span class="eyebrow" data-t="e_s_eye"></span><div class="grid g4" id="extList" style="margin-top:21px"></div></div>
     <div class="wrap">
-      <div class="card c-sage" data-c="E3">
+      <div class="card c-malva" data-c="E3">
         <div class="grid g2" style="align-items:center">
           <div><span class="eyebrow" data-t="e_plan_eye"></span><h2 class="d-lg" data-t="e_plan_h"></h2><p class="lead" style="margin-top:14px" data-t="e_plan_p"></p></div>
-          <div class="card c-paper"><div class="big">$19<span class="small">/mes · month</span></div><p class="note" style="margin-top:10px">Valor de ejemplo</p><a class="btn" href="#cotizador" data-tab="planes" data-t="e_plan_cta"></a></div>
+          <div class="card c-papel"><div class="big">$19<span class="small">/mes · month</span></div><p class="note" style="margin-top:10px">Valor de ejemplo</p><a class="btn" href="#cotizador" data-tab="planes" data-t="e_plan_cta"></a></div>
         </div>
       </div>
     </div>
@@ -520,10 +564,10 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
   <!-- OBITUARIOS -->
   <section class="view" id="v-obituarios">
     <div class="wrap" style="padding-top:42px">
-      <div class="card c-lime" data-c="O1"><div class="grid g2" style="align-items:end"><div><span class="eyebrow">Obituarios</span><h1 class="d-xl">En memoria</h1></div><label style="margin:0">Buscar por nombre<input id="obSearch" placeholder="Escriba un nombre…"></label></div></div>
+      <div class="card c-piedra" data-c="O1"><div class="grid g2" style="align-items:end"><div><span class="eyebrow">Obituarios</span><h1 class="d-xl">En memoria</h1></div><label style="margin:0">Buscar por nombre<input id="obSearch" placeholder="Escriba un nombre…"></label></div></div>
       <div class="grid g2 sec" style="padding-top:28px;align-items:start">
         <div id="obList" class="grid" data-c="O2"></div>
-        <div id="obDetail" class="card c-slate" data-c="O3" style="position:sticky;top:150px"></div>
+        <div id="obDetail" class="card c-plata" data-c="O3" style="position:sticky;top:160px"></div>
       </div>
       <p class="note">Nombres y datos de ejemplo. Memopaz publica cada obituario desde el panel; las condolencias se moderan antes de mostrarse.</p>
     </div>
@@ -532,18 +576,18 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
   <!-- COTIZADOR -->
   <section class="view" id="v-cotizador">
     <div class="wrap" style="padding-top:42px">
-      <div class="card c-lime" data-c="C1"><span class="eyebrow">Cotizador</span><h1 class="d-xl" style="max-width:20ch">Conozca el valor aproximado en un minuto</h1><p class="lead" style="margin-top:21px">Elija el servicio y los extras. Le enviaremos la cotización formal por WhatsApp, sin compromiso.</p></div>
+      <div class="card c-piedra" data-c="C1"><span class="eyebrow">Cotizador</span><h1 class="d-xl" style="max-width:20ch">Conozca el valor aproximado en un minuto</h1><p class="lead" style="margin-top:21px">Elija el servicio y los extras. Le enviaremos la cotización formal por WhatsApp, sin compromiso.</p></div>
       <div class="tabs"><button class="pill pill--line on" data-qt="servicio">Servicio funerario</button><button class="pill pill--line" data-qt="planes">Planes prepagados</button></div>
       <div class="quote" id="qServicio" data-c="C2">
         <div>
-          <div class="card c-mint" style="margin-bottom:21px"><span class="eyebrow">1 · Tipo de servicio</span><div id="qType"></div></div>
-          <div class="card c-mint" style="margin-bottom:21px"><span class="eyebrow">2 · Extras</span><div id="qExtras"></div></div>
-          <div class="card c-mint"><span class="eyebrow">3 · Auxilio funeral IESS</span><p>¿La persona fallecida era afiliada, jubilada o pensionista del IESS?</p>
+          <div class="card c-rosa" style="margin-bottom:21px"><span class="eyebrow">1 · Tipo de servicio</span><div id="qType"></div></div>
+          <div class="card c-rosa" style="margin-bottom:21px"><span class="eyebrow">2 · Extras</span><div id="qExtras"></div></div>
+          <div class="card c-rosa"><span class="eyebrow">3 · Auxilio funeral IESS</span><p>¿La persona fallecida era afiliada, jubilada o pensionista del IESS?</p>
             <div class="row" style="justify-content:flex-start"><label class="opt" style="flex:1"><input type="radio" name="iess" value="si"> Sí</label><label class="opt" style="flex:1"><input type="radio" name="iess" value="no" checked> No / no sé</label></div>
-            <p id="iessNote" class="small" hidden style="background:var(--paper);border-radius:var(--r);padding:14px 18px;margin:0">Podría tener derecho al <b>auxilio de funerales del IESS</b>. Nuestro equipo le asesora sin costo en el trámite y el monto se valida con el IESS.</p>
+            <p id="iessNote" class="small" hidden style="background:var(--papel);border-radius:var(--r);padding:14px 18px;margin:0">Podría tener derecho al <b>auxilio de funerales del IESS</b>. Nuestro equipo le asesora sin costo en el trámite; el monto se valida con el IESS.</p>
           </div>
         </div>
-        <div class="card c-sage total">
+        <div class="card c-malva total">
           <span class="eyebrow">Su cotización</span>
           <div class="big" id="qTotal">$0</div>
           <div class="sum" id="qSum" style="margin:21px 0"></div>
@@ -553,10 +597,10 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
       </div>
       <div class="quote" id="qPlanes" hidden data-c="C3">
         <div>
-          <div class="card c-mint" style="margin-bottom:21px"><span class="eyebrow">1 · Elija su plan</span><div id="pType"></div></div>
-          <div class="card c-mint"><span class="eyebrow">2 · Personas cubiertas</span><label>Número de personas<input type="range" id="pN" min="1" max="10" value="1" style="padding:0"></label><div class="d-sm" style="color:var(--ink)" id="pNl">1 persona</div></div>
+          <div class="card c-rosa" style="margin-bottom:21px"><span class="eyebrow">1 · Elija su plan</span><div id="pType"></div></div>
+          <div class="card c-rosa"><span class="eyebrow">2 · Personas cubiertas</span><label>Número de personas<input type="range" id="pN" min="1" max="10" value="1" style="padding:0;accent-color:var(--vino)"></label><div class="d-sm" style="color:var(--vino)" id="pNl">1 persona</div></div>
         </div>
-        <div class="card c-sage total">
+        <div class="card c-malva total">
           <span class="eyebrow">Cuota mensual estimada</span>
           <div class="big" id="pTotal">$0</div>
           <p id="pDesc" style="margin:14px 0 21px"></p>
@@ -570,23 +614,19 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
   <!-- DUELO -->
   <section class="view" id="v-duelo">
     <div class="wrap" style="padding-top:42px">
-      <div class="card c-lime" data-c="D1" style="position:relative;overflow:hidden"><span class="eyebrow">Apoyo al duelo</span><h1 class="d-xl" style="max-width:20ch">Un espacio para sanar, a su ritmo</h1><p class="lead" style="margin-top:21px">Talleres grupales y orientación psicológica para las familias que han perdido a un ser querido.</p><svg class="leaf" viewBox="0 0 200 260" style="position:absolute;right:-20px;bottom:-40px;width:220px;opacity:.5"><g class="sway"><use href="#branch"/></g></svg></div>
+      <div class="card c-piedra" data-c="D1" style="position:relative;overflow:hidden"><span class="eyebrow">Apoyo al duelo</span><h1 class="d-xl" style="max-width:20ch">Un espacio para sanar, a su ritmo</h1><p class="lead" style="margin-top:21px">Talleres grupales y orientación psicológica para las familias que han perdido a un ser querido.</p><svg class="deco drift" viewBox="0 0 300 200" style="right:-30px;bottom:-30px;width:300px"><use href="#hills"/></svg></div>
     </div>
-    <div class="wrap sec" data-c="D2">
-      <span class="eyebrow">Próximos talleres</span>
-      <div class="grid g3" id="talleres" style="margin-top:21px"></div>
-      <p class="note" style="margin-top:14px">Fechas y talleres de ejemplo.</p>
-    </div>
+    <div class="wrap sec" data-c="D2"><span class="eyebrow">Próximos talleres</span><div class="grid g3" id="talleres" style="margin-top:21px"></div><p class="note" style="margin-top:14px">Fechas y talleres de ejemplo.</p></div>
     <div class="wrap">
-      <div class="card c-slate" data-c="D3"><div class="grid g2"><div><span class="eyebrow">Ayuda psicológica</span><h2 class="d-lg">Hablemos</h2><p class="lead" style="margin-top:14px">Déjenos sus datos y un profesional le contactará de forma confidencial.</p></div>
-        <form class="card c-paper fakeform"><label>Nombre<input required></label><label>Teléfono o WhatsApp<input required></label><label>¿Cómo podemos ayudarle? (opcional)<textarea></textarea></label><button class="btn">Solicitar contacto</button><p class="ok small" hidden style="margin-top:14px">Gracias. En el sitio real, esto llega al correo de Memopaz.</p></form></div></div>
+      <div class="card c-plata" data-c="D3"><div class="grid g2"><div><span class="eyebrow">Ayuda psicológica</span><h2 class="d-lg">Hablemos</h2><p class="lead" style="margin-top:14px">Déjenos sus datos y un profesional le contactará de forma confidencial.</p></div>
+        <form class="card c-papel fakeform"><label>Nombre<input required></label><label>Teléfono o WhatsApp<input required></label><label>¿Cómo podemos ayudarle? (opcional)<textarea></textarea></label><button class="btn">Solicitar contacto</button><p class="ok small" hidden style="margin-top:14px">Gracias. En el sitio real, esto llega al correo que defina Memopaz.</p></form></div></div>
     </div>
   </section>
 
   <!-- BLOG -->
   <section class="view" id="v-blog">
     <div class="wrap" style="padding-top:42px">
-      <div class="card c-lime" data-c="B1"><span class="eyebrow">Blog</span><h1 class="d-xl">Orientación para momentos difíciles</h1></div>
+      <div class="card c-piedra" data-c="B1"><span class="eyebrow">Blog</span><h1 class="d-xl">Orientación para momentos difíciles</h1></div>
       <div class="tabs" id="blogTabs"></div>
       <div class="grid g3" id="blogList" data-c="B2"></div>
     </div>
@@ -601,7 +641,7 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
           <p class="note" style="margin-top:14px">Número de ejemplo</p>
           <div class="row" style="justify-content:flex-start;margin-top:21px"><span class="pill">Facebook</span><span class="pill">Instagram</span><span class="pill">TikTok</span></div>
         </div>
-        <div class="r"><form class="card c-paper fakeform"><label>Nombre<input required></label><label>Teléfono<input required></label><label>Asunto<select><option>Emergencia</option><option>Cotización de servicio</option><option>Planes prepagados</option><option>Servicio a extranjeros</option><option>Asesoría legal</option></select></label><label>Mensaje<textarea></textarea></label><button class="btn">Enviar</button><p class="ok small" hidden style="margin-top:14px">Gracias. En el sitio real, esto llega al correo definido para formularios.</p></form></div>
+        <div class="r"><form class="card c-papel fakeform"><label>Nombre<input required></label><label>Teléfono<input required></label><label>Asunto<select><option>Emergencia</option><option>Cotización de servicio</option><option>Planes prepagados</option><option>Servicio a extranjeros</option><option>Asesoría legal</option></select></label><label>Mensaje<textarea></textarea></label><button class="btn">Enviar</button><p class="ok small" hidden style="margin-top:14px">Gracias. En el sitio real, esto llega al correo definido para formularios.</p></form></div>
       </div>
     </div>
   </section>
@@ -609,27 +649,24 @@ body.commenting [data-c]{outline:1px dashed rgba(15,62,23,.35);outline-offset:4p
   <footer>
     <div class="wrap" data-c="F1">
       <div class="grid g4">
-        <div><a class="logo" href="#inicio" style="padding:0"><svg viewBox="0 0 40 40"><use href="#mark"/></svg>Memopaz</a><p class="small" style="margin-top:14px">Funeraria, cremación y asistencia exequial. Atención 24/7.</p></div>
-        <div><span class="eyebrow">Servicios</span><a href="#servicios">Servicios funerarios</a><a href="#cotizador">Planes prepagados</a><a href="#extranjeros">Servicio a extranjeros</a><a href="#servicios" data-tab="legal">Asesoría legal</a></div>
+        <div><a class="logo" href="#inicio"><img src="assets/logo-memopaz.png" alt="Memopaz" style="height:52px"></a><p class="small" style="margin-top:14px">Funeraria, cremación y asistencia exequial. Atención 24/7.</p></div>
+        <div><span class="eyebrow">Servicios</span><a href="#servicios">Servicios funerarios</a><a href="#servicios" data-tab="prepagada">Planes prepagados</a><a href="#extranjeros">Servicio a extranjeros</a><a href="#servicios" data-tab="legal">Asesoría legal</a></div>
         <div><span class="eyebrow">Memopaz</span><a href="#nosotros">Quiénes somos</a><a href="#obituarios">Obituarios</a><a href="#duelo">Apoyo al duelo</a><a href="#blog">Blog</a></div>
-        <div><span class="eyebrow">Contacto</span><a href="#contacto">0999 000 000</a><a href="#contacto">correo@dominio (por definir)</a><a href="#contacto">Dirección por confirmar</a></div>
+        <div><span class="eyebrow">Contacto</span><a href="#contacto">0999 000 000</a><a href="#contacto">Correo por definir</a><a href="#contacto">Dirección por confirmar</a><a href="#contacto">Política de privacidad</a></div>
       </div>
-      <p class="small" style="margin:42px 0 0;border-top:1px solid rgba(15,62,23,.2);padding-top:21px">© 2026 Memopaz · Mockup de propuesta, datos de ejemplo</p>
+      <p class="small" style="margin:42px 0 0;border-top:1px solid rgba(86,0,13,.2);padding-top:21px">© 2026 Memopaz · Mockup de propuesta, datos de ejemplo</p>
     </div>
   </footer>
 
   <a class="wa" href="https://wa.me/593999000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1-2z"/></svg>Escríbanos</a>
 </div>
 
-<!-- símbolos SVG -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="mark" viewBox="0 0 40 40"><path d="M20 36C20 24 20 14 20 6" stroke="#0f3e17" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 20C12 20 7 14 7 7c8 0 13 5 13 13z" fill="#b1dbb8" stroke="#0f3e17" stroke-width="1.3"/><path d="M20 27c8 0 13-6 13-13-8 0-13 5-13 13z" fill="#e1f4df" stroke="#0f3e17" stroke-width="1.3"/></symbol>
-    <symbol id="branch" viewBox="0 0 200 260"><path d="M60 260C70 190 90 120 150 20" stroke="#0f3e17" stroke-width="1.4" fill="none"/>
-      <g stroke="#0f3e17" stroke-width="1.1"><path d="M75 200c-30-5-45-25-48-50 25 4 42 22 48 50z" fill="#b1dbb8"/><path d="M80 185c25-15 50-15 70-5-20 18-45 20-70 5z" fill="#cfe7d3"/><path d="M95 140c-28-8-40-30-40-55 24 8 38 28 40 55z" fill="#cfe7d3"/><path d="M102 125c22-20 45-25 68-18-16 22-40 28-68 18z" fill="#b1dbb8"/><path d="M122 80c-22-12-30-34-26-58 20 12 30 34 26 58z" fill="#b1dbb8"/><path d="M130 65c18-18 38-22 56-14-14 18-34 22-56 14z" fill="#e1f4df"/></g></symbol>
-    <symbol id="globe" viewBox="0 0 400 240"><rect width="400" height="240" fill="#fffefc"/><g fill="none" stroke="#0f3e17" stroke-width="1.2"><circle cx="200" cy="120" r="82" fill="#e1f4df"/><ellipse cx="200" cy="120" rx="34" ry="82"/><path d="M118 120h164M130 80h140M130 160h140"/><path d="M40 200C120 120 280 120 360 40" stroke-dasharray="4 6"/></g><path d="M352 34l12 4-6 10z" fill="#0f3e17"/><circle cx="40" cy="200" r="5" fill="#0f3e17"/></symbol>
-    <symbol id="room" viewBox="0 0 300 280"><g fill="none" stroke="#0f3e17" stroke-width="1.1" opacity=".55"><path d="M0 200h300"/><path d="M40 200V90h80v110M60 200v-70h40v70"/><path d="M180 200v-50h90v50M190 150v-20h70v20"/><circle cx="225" cy="70" r="22"/><path d="M225 48v44M203 70h44"/></g></symbol>
-    <symbol id="map" viewBox="0 0 400 200"><rect width="400" height="200" fill="#fffefc"/><g stroke="#b6ced5" stroke-width="10" fill="none"><path d="M0 60h400M0 150h400M90 0v200M260 0v200"/></g><g stroke="#cfe7d3" stroke-width="5"><path d="M0 105h400M175 0v200M330 0v200"/></g><path d="M200 70c-14 0-24 10-24 23 0 18 24 40 24 40s24-22 24-40c0-13-10-23-24-23z" fill="#0f3e17"/><circle cx="200" cy="93" r="7" fill="#fffefc"/></symbol>
+    <symbol id="hills" viewBox="0 0 300 200"><g fill="none" stroke="#56000d" stroke-linecap="round"><path d="M128 96a34 34 0 0 1 66-8" stroke-width="5"/><path d="M8 140c40-30 80-44 120-40 36 4 60 22 96 18 26-3 46-14 68-30" stroke-width="5"/><path d="M150 118c-22 12 8 22-12 34-18 11 10 20-6 32" stroke-width="4"/><path d="M40 176c50-20 110-26 170-14" stroke-width="2" opacity=".5"/></g></symbol>
+    <symbol id="globe" viewBox="0 0 400 240"><rect width="400" height="240" fill="#fdfbfa"/><g fill="none" stroke="#56000d" stroke-width="1.2"><circle cx="200" cy="120" r="82" fill="#f5f0ee"/><ellipse cx="200" cy="120" rx="34" ry="82"/><path d="M118 120h164M130 80h140M130 160h140"/><path d="M40 200C120 120 280 120 360 40" stroke-dasharray="4 6"/></g><path d="M352 34l12 4-6 10z" fill="#56000d"/><circle cx="40" cy="200" r="5" fill="#56000d"/></symbol>
+    <symbol id="room" viewBox="0 0 300 280"><g fill="none" stroke="#56000d" stroke-width="1.1" opacity=".45"><path d="M0 200h300"/><path d="M40 200V90h80v110M60 200v-70h40v70"/><path d="M180 200v-50h90v50M190 150v-20h70v20"/><circle cx="225" cy="70" r="22"/><path d="M225 48v44M203 70h44"/></g></symbol>
+    <symbol id="map" viewBox="0 0 400 200"><rect width="400" height="200" fill="#fdfbfa"/><g stroke="#dcdcdb" stroke-width="10" fill="none"><path d="M0 60h400M0 150h400M90 0v200M260 0v200"/></g><g stroke="#ecdfdc" stroke-width="5"><path d="M0 105h400M175 0v200M330 0v200"/></g><path d="M200 70c-14 0-24 10-24 23 0 18 24 40 24 40s24-22 24-40c0-13-10-23-24-23z" fill="#56000d"/><circle cx="200" cy="93" r="7" fill="#fdfbfa"/></symbol>
   </defs>
 </svg>
 
@@ -651,158 +688,180 @@ const ICON={
   users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>',
   chat:'<path d="M4 5h16v11H9l-5 4z"/>',
   calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
-  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  server:'<rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
 };
 const ic=k=>`<div class="ico"><svg viewBox="0 0 24 24">${ICON[k]}</svg></div>`;
-const money=n=>'$'+n.toLocaleString('es-EC',{minimumFractionDigits:0});
+const money=n=>'$'+n.toLocaleString('es-EC');
+const SURF=['c-piedra','c-rosa','c-malva','c-plata'];
 
-/* ---- vistas ---- */
-const SITE=[['inicio','Inicio'],['nosotros','Nosotros'],['servicios','Servicios'],['extranjeros','Extranjeros'],['obituarios','Obituarios'],['cotizador','Cotizador'],['duelo','Apoyo al duelo'],['blog','Blog'],['contacto','Contacto']];
-$('#revnav').innerHTML='<a href="#propuesta" data-v="propuesta">Propuesta</a><span class="sep">|</span><span class="sep" style="opacity:.6">Mockup:</span>'+SITE.map(([k,l])=>`<a href="#${k}" data-v="${k}">${l}</a>`).join('');
-$('#menu').innerHTML=SITE.filter(s=>s[0]!=='contacto').map(([k,l])=>`<a href="#${k}" data-v="${k}">${l}</a>`).join('');
+/* ---------- servicios (subpáginas) ---------- */
+const SVC={
+ emergencia:{t:'Emergencia 24/7',full:'Emergencia en sala y domicilio 24/7',i:'clock',d:'Respondemos de inmediato, a cualquier hora, en nuestras salas o en su hogar.',inc:['Atención por teléfono y WhatsApp las 24 horas','Retiro del ser querido en domicilio, hospital o clínica','Orientación inmediata sobre los primeros trámites','Velación en nuestras salas o en su domicilio'],b:['Llamar ahora','Escribir por WhatsApp']},
+ cuerpo:{t:'Cuerpo presente',full:'Servicio completo con cuerpo presente',i:'leaf',d:'Un servicio integral para despedir a su ser querido con dignidad.',inc:['Preparación y tanatopraxia','Cofre','Sala de velación y cafetería','Carroza y traslado al camposanto','Arreglo floral y libro de condolencias','Trámites en Registro Civil'],b:['Cotizar este servicio','Escribir por WhatsApp']},
+ cremacion:{t:'Con cremación',full:'Servicio completo con cremación',i:'flame',d:'Velación y cremación con entrega de cenizas, con todos los trámites incluidos.',inc:['Preparación y velación','Sala y cafetería','Traslado al crematorio','Cremación y urna','Entrega de cenizas a la familia','Trámites en Registro Civil'],b:['Cotizar este servicio','Escribir por WhatsApp']},
+ prepagada:{t:'Asistencia prepagada',full:'Asistencia exequial prepagada',i:'shield',d:'Planes con cuotas mensuales que cubren el servicio completo cuando su familia lo necesite.',inc:['Plan individual','Plan familias','Planes corporativos','Plan para expatriados (en inglés)'],b:['Cotizar mi plan','Hablar con un asesor']},
+ otros:{t:'Otros servicios',full:'Otros servicios',i:'truck',d:'Servicios complementarios para cada necesidad.',inc:['Cremación de cuerpos y restos exhumados','Inhumación y exhumación','Repatriación y expatriación de cuerpos y cenizas','Traslados fuera de provincia','Venta de cofres y urnas','Venta de flores','Asesoría de trámites en Registro Civil y camposanto','Apoyo al duelo','Asistencia legal'],b:['Consultar por WhatsApp']},
+ legal:{t:'Asesoría legal',full:'Asesoría legal',i:'scale',d:'Le acompañamos en los trámites legales posteriores al fallecimiento.',inc:['Posesión efectiva','Declaración juramentada','Trámites en Registro Civil y camposanto'],b:['Solicitar asesoría']}
+};
+
+/* ---------- menú ---------- */
+const MENU=[
+ {t:'Inicio',v:'inicio'},
+ {t:'Nosotros',v:'nosotros',sub:[['Reseña histórica','nosotros'],['Instalaciones','nosotros'],['Nuestro personal','nosotros'],['Ubicación','nosotros']]},
+ {t:'Servicios',v:'servicios',sub:Object.entries(SVC).map(([k,s])=>[s.full,'servicios',k])},
+ {t:'Extranjeros',v:'extranjeros'},
+ {t:'Obituarios',v:'obituarios'},
+ {t:'Cotizador',v:'cotizador',sub:[['Servicio funerario','cotizador','servicio'],['Planes prepagados','cotizador','planes']]},
+ {t:'Apoyo al duelo',v:'duelo',sub:[['Talleres','duelo'],['Ayuda psicológica','duelo'],['Asesoría legal','servicios','legal'],['Blog','blog']]},
+ {t:'Blog',v:'blog'},
+ {t:'Contacto',v:'contacto'}
+];
+const car='<svg class="car" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3"/></svg>';
+$('#menu').innerHTML=MENU.map(m=>`<div class="mi"><a href="#${m.v}" data-v="${m.v}">${m.t}${m.sub?car:''}</a>${m.sub?`<div class="dd">${m.sub.map(([t,v,tab])=>`<a href="#${v}"${tab?` data-tab="${tab}"`:''}>${t}</a>`).join('')}</div>`:''}</div>`).join('');
+const VIEWS=[['inicio','Inicio'],['nosotros','Nosotros'],['servicios','Servicios'],['extranjeros','Extranjeros'],['obituarios','Obituarios'],['cotizador','Cotizador'],['duelo','Apoyo al duelo'],['blog','Blog'],['contacto','Contacto']];
+$('#revnav').innerHTML='<a href="#propuesta" data-v="propuesta">Propuesta</a><span class="sep">|</span><span class="sep">Mockups:</span>'+VIEWS.map(([k,l])=>`<a href="#${k}" data-v="${k}">${l}</a>`).join('');
 
 let pendingTab=null;
-document.addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(a)pendingTab=a.dataset.tab;});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(a)pendingTab=a.dataset.tab;if(a&&location.hash==='#'+a.getAttribute('href').slice(1))route();});
 function route(){
   const h=(location.hash||'#propuesta').slice(1);
-  const v=$('#v-'+h)?h:'propuesta';
+  if(h.startsWith('p-')&&$('#'+h)){if(!$('#v-propuesta').classList.contains('on'))showView('propuesta');return;}
+  showView($('#v-'+h)?h:'propuesta');
+}
+function showView(v){
   $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   $('#site').hidden=v==='propuesta';
   $$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   $('#menu').classList.remove('open');
-  if(pendingTab){ if(v==='servicios')setSvc(pendingTab); if(v==='cotizador')setQt(pendingTab); pendingTab=null; }
+  if(v==='servicios')setSvc(pendingTab);
+  if(v==='cotizador')setQt(pendingTab);
+  pendingTab=null;
   window.scrollTo(0,0);
   observe();
 }
 addEventListener('hashchange',route);
 $('#burger').onclick=()=>$('#menu').classList.toggle('open');
 addEventListener('scroll',()=>$('#hdr').classList.toggle('shrink',scrollY>40),{passive:true});
-
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 function observe(){$$('.view.on .rv:not(.in)').forEach(el=>io.observe(el))}
 
-/* ---- propuesta ---- */
-const MAP=[
- ['Inicio','Emergencia 24/7, servicios destacados, planes, extranjeros, últimos obituarios y preguntas frecuentes.','home'],
- ['Quiénes somos / Nosotros','Reseña histórica, instalaciones, personal y ubicación con mapa.','users'],
- ['Servicios','Emergencia en sala y domicilio 24/7, servicio completo con cuerpo presente o cremación, y otros servicios.','leaf'],
- ['Asistencia exequial prepagada','Plan individual, plan familias y planes corporativos.','shield'],
- ['Servicio a extranjeros','Página bilingüe español / inglés: trámites consulares, traslados internacionales y plan para expatriados.','globe'],
- ['Asesoría legal','Posesión efectiva, declaración juramentada y trámites en Registro Civil y camposanto.','scale'],
- ['Obituarios','Publicación de servicios, condolencias de familiares y amigos, y botones para compartir en redes.','flower'],
- ['Cotizador','Velación en sala o domicilio, con o sin cremación, extras, planes prepagados y auxilio funeral del IESS.','calc'],
- ['Apoyo al duelo','Talleres y formulario de contacto para ayuda psicológica.','heart'],
- ['Blog','Artículos sobre velación, cremación, duelo y trámites, para posicionar en Google.','doc'],
- ['Contacto','WhatsApp, llamada, formulario y enlaces a redes sociales.','chat']
-];
-$('#sitemap').innerHTML=MAP.map(([t,d,i],n)=>`<a href="#${['inicio','nosotros','servicios','servicios','extranjeros','servicios','obituarios','cotizador','duelo','blog','contacto'][n]}" class="card ${['c-lime','c-mint','c-sage'][n%3]} lift rv" style="text-decoration:none;color:inherit;display:block">${ic(i)}<h3 class="d-sm" style="margin-bottom:8px">${t}</h3><p class="small" style="margin:0">${d}</p></a>`).join('');
-const FEAT=[
- ['Botón de emergencia 24/7','Llamada y WhatsApp fijos en todas las páginas, con un aviso animado de atención inmediata.','clock'],
- ['Cotizador interactivo','El total se actualiza al elegir servicio y extras, consulta el auxilio del IESS y envía el resumen por WhatsApp.','calc'],
- ['Obituarios con condolencias','Cada obituario tiene su página con datos de velación, mensajes moderados y botones para compartir.','flower'],
- ['Página bilingüe','Servicio a extranjeros y plan para expatriados con cambio de idioma español / inglés.','globe'],
- ['Animaciones suaves','Entradas al hacer scroll, hojas que se mecen, pestañas y acordeones. Movimiento sereno, nunca estridente.','leaf'],
- ['Panel fácil de usar','Memopaz edita textos, fotos, precios del cotizador, obituarios y blog sin tocar el diseño.','doc']
-];
-$('#features').innerHTML=FEAT.map(([t,d,i])=>`<div class="card c-paper rv">${ic(i)}<h3 class="d-sm" style="margin-bottom:8px">${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('');
-const SW=[['#0f3e17','Forest Ink','Botones y títulos'],['#b1dbb8','Sage Mist','Paneles'],['#e1f4df','Keylime Wash','Hero y tarjetas'],['#cfe7d3','Mint Veil','Secciones'],['#b6ced5','Slate Hush','Contrapunto frío'],['#fffefc','Cream Paper','Fondo']];
-$('#swatches').innerHTML=SW.map(([c,n,r])=>`<div><i style="background:${c}"></i><small><b>${n}</b><br>${c}<br>${r}</small></div>`).join('');
-$('#incl').innerHTML=[
- 'Diseño a medida con la línea gráfica propuesta, adaptable a celular, tablet y computador',
- 'Desarrollo en WordPress con las 10 secciones del mapa del sitio',
- 'Cotizador de servicios y planes con envío a WhatsApp y consulta de auxilio IESS',
- 'Obituarios con condolencias moderadas y botones para compartir en redes',
- 'Blog listo para publicar y 3 artículos iniciales con los textos que entregue Memopaz',
- 'Sección bilingüe (español / inglés) para extranjeros y plan para expatriados',
- 'Formularios de contacto y ayuda psicológica conectados al correo que se defina',
- 'Botón flotante de WhatsApp y enlaces a redes sociales',
- 'SEO básico: títulos, descripciones, sitemap, Google Search Console y mapa de Google',
- 'Certificado SSL (https) y configuración en el hosting',
- 'Capacitación de 1 hora para usar el panel y una guía corta en PDF',
- '30 días de soporte técnico después de la publicación'
-].map(x=>`<li>${x}</li>`).join('');
-$('#excl').innerHTML=[
- 'Hosting y dominio (se confirma con el cliente)',
- 'Cuentas de correo corporativo, si el hosting no las incluye',
- 'Traducción completa del sitio al inglés (solo se incluye la sección de extranjeros)',
- 'Pagos en línea o pasarela de pago para los planes',
- 'Sesión de fotos o video de las instalaciones',
- 'Redacción de textos y artículos del blog',
- 'Campañas de publicidad pagada y manejo de redes sociales',
- 'Mantenimiento mensual después de los 30 días de soporte'
-].map(x=>`<li>${x}</li>`).join('');
-const PEND=[
- ['Hosting','¿Memopaz ya tiene hosting? Si no, recomendamos un plan cPanel con PHP 8, SSL gratis y correos incluidos. Confirmar también el límite de correos por hora.','home'],
- ['Dominio','¿Existe ya un dominio (por ejemplo memopaz.com o memopaz.com.ec)? ¿Quién lo administra y dónde está registrado?','globe'],
- ['Correo para formularios y landings','Definir la cuenta que recibirá contactos, cotizaciones y solicitudes de ayuda (por ejemplo contacto@ o info@ del dominio) y quién la revisa.','chat'],
- ['Datos de contacto','Número de WhatsApp y teléfono 24/7, dirección, horario y enlaces a Facebook, Instagram y TikTok.','users'],
- ['Precios del cotizador','Valores de los 4 servicios de velación, extras y cuotas de los planes prepagados y del plan para expatriados.','calc'],
- ['Contenidos','Reseña histórica, fotos de instalaciones y personal, logotipo en alta calidad, talleres de duelo y contacto psicológico.','doc']
-];
-$('#pend').innerHTML=PEND.map(([t,d,i],n)=>`<div class="card ${n<3?'c-slate':'c-mint'} rv">${ic(i)}<h3 class="d-sm" style="margin-bottom:8px">${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('');
-const STEPS=[['Semana 1',0,25,'Ajuste del prototipo y aprobación'],['Semana 2',25,25,'Desarrollo del tema y páginas'],['Semana 3',50,25,'Cotizador, obituarios, blog y bilingüe'],['Semana 4',75,25,'Contenido, pruebas y publicación']];
-$('#steps').innerHTML=STEPS.map(([w,s,l,t],n)=>`<div class="step rv"><span class="small"><b>${w}</b></span><div class="bar" style="margin-left:${s}%;width:${l}%;background:${['var(--lime)','var(--mint)','var(--sage)','var(--slate)'][n]}" title="${t}">${t}</div></div>`).join('');
+/* ---------- propuesta ---------- */
+$('#toc').innerHTML=[['p-objetivo','Objetivo'],['p-menus','Menús'],['p-paginas','Páginas'],['p-botones','Botones'],['p-funciones','Funciones'],['p-linea','Línea gráfica'],['p-tecnico','Hosting y dominio'],['p-alcance','Alcance'],['p-cronograma','Cronograma'],['p-inversion','Inversión'],['p-anexo','Mockups']].map(([h,t])=>`<a class="pill pill--line" href="#${h}">${t}</a>`).join('');
 
-/* ---- datos del sitio ---- */
-const SVC={
- funerarios:{t:'Servicios funerarios',items:[
-  ['Emergencia en sala y domicilio 24/7','Respondemos de inmediato, a cualquier hora, en nuestras salas o en su hogar.','clock'],
-  ['Servicio completo con cuerpo presente','Velación, preparación, cofre, sala, cafetería, carroza y acompañamiento hasta el destino final.','leaf'],
-  ['Servicio completo con cremación','Velación y cremación con entrega de cenizas en urna, con todos los trámites incluidos.','flame']]},
- planes:{t:'Asistencia exequial prepagada',items:[
-  ['Plan individual','Cobertura completa para una persona con una cuota mensual accesible.','shield'],
-  ['Plan familias','Protección para el núcleo familiar, con la tranquilidad de tenerlo todo resuelto.','users'],
-  ['Planes corporativos','Un beneficio para los colaboradores de su empresa y sus familias.','doc']]},
- otros:{t:'Otros servicios',items:[
-  ['Cremación de cuerpos y restos exhumados','','flame'],['Inhumación y exhumación','','leaf'],['Repatriación y expatriación de cuerpos y cenizas','','plane'],['Traslados fuera de provincia','','truck'],['Venta de cofres y urnas','','shield'],['Venta de flores','','flower'],['Asesoría de trámites en Registro Civil y camposanto','','doc'],['Apoyo al duelo','','heart'],['Asistencia legal','','scale']]},
- legal:{t:'Asesoría legal',items:[
-  ['Posesión efectiva','Le acompañamos en el trámite para que los herederos accedan a los bienes del fallecido.','scale'],
-  ['Declaración juramentada','Preparación y gestión de las declaraciones necesarias ante notaría.','doc'],
-  ['Trámites en Registro Civil y camposanto','Inscripción de defunción, permisos y documentos para inhumación o cremación.','users']]}
-};
-const svcTab=k=>`<button class="pill pill--line" data-s="${k}">${SVC[k].t}</button>`;
-$('#svcTabs').innerHTML=Object.keys(SVC).map(svcTab).join('');
+$('#tree').innerHTML=MENU.map((m,i)=>`<div><h4>${i+1}. ${m.t}<span>${m.sub?m.sub.length+' sub':''}</span></h4>${m.sub?`<ul>${m.sub.map(s=>`<li>${s[0]}</li>`).join('')}</ul>`:'<ul><li class="muted">Sin submenú</li></ul>'}</div>`).join('');
+
+const B=s=>s.map(x=>`<span class="btnchip">${x}</span>`).join(' ');
+const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const PAGES=[
+ ['I','Inicio','/','Página',['Barra “Atención inmediata 24/7” con teléfono','Hero con titular, texto y llamados a la acción','Panel con vista previa: obituario del día, cotizador y plan','Servicios destacados (4 tarjetas)','Asistencia exequial prepagada (3 planes)','Bloque de servicio a extranjeros (bilingüe)','Últimos obituarios (3)','Apoyo al duelo y asesoría legal','Preguntas frecuentes (acordeón)','Pie con menú, contacto y redes'],['Emergencia 24/7','Necesito ayuda ahora','Cotizar un servicio','Ver todos los servicios','Cotizar mi plan','Conocer el servicio / Learn more','Ver todos y dejar condolencias','Ver talleres','Ver asesoría legal'],['Animaciones de entrada al hacer scroll','Tarjetas flotantes en el hero','Obituarios y planes se toman del panel']],
+ ['N','Nosotros','/nosotros','Página con 4 secciones ancladas',['Quiénes somos: reseña histórica','Línea de tiempo de la empresa','Instalaciones: galería de fotos','Nuestro personal: fotos y cargos','Ubicación: mapa de Google y horario'],['Cómo llegar','Escribir por WhatsApp'],['Galería con ampliación de fotos','Submenú lleva directo a cada sección']],
+ ['S','Servicios','/servicios','Página índice',['Encabezado y presentación','6 tarjetas que llevan a cada subpágina','Llamado a cotizar'],['Ver servicio','Cotizar un servicio'],['Pestañas para pasar de un servicio a otro sin recargar']],
+ ['S1','Emergencia en sala y domicilio 24/7','/servicios/emergencia-24-7','Subpágina',['Encabezado con aviso 24/7','Cómo actuamos: pasos','Qué incluye','Preguntas frecuentes'],['Llamar ahora','Escribir por WhatsApp'],['Botón de llamada directa en celular']],
+ ['S2','Servicio completo con cuerpo presente','/servicios/cuerpo-presente','Subpágina',['Descripción del servicio','Qué incluye','Fotos de salas','Precio referencial'],['Cotizar este servicio','Escribir por WhatsApp'],['El botón abre el cotizador con el servicio ya elegido']],
+ ['S3','Servicio completo con cremación','/servicios/cremacion','Subpágina',['Descripción del servicio','Qué incluye','Cremación de restos exhumados','Precio referencial'],['Cotizar este servicio','Escribir por WhatsApp'],['El botón abre el cotizador con el servicio ya elegido']],
+ ['S4','Asistencia exequial prepagada','/servicios/asistencia-prepagada','Subpágina con 3 secciones ancladas',['Plan individual','Plan familias','Planes corporativos','Comparativa de coberturas','Preguntas frecuentes'],['Cotizar mi plan','Hablar con un asesor'],['Funciona como landing para campañas pagadas','Los contactos llegan al correo y a WhatsApp']],
+ ['S5','Otros servicios','/servicios/otros-servicios','Subpágina',['Cremación de cuerpos y restos exhumados','Inhumación y exhumación','Repatriación y expatriación','Traslados fuera de provincia','Cofres y urnas','Flores','Trámites en Registro Civil y camposanto','Apoyo al duelo','Asistencia legal'],['Consultar por WhatsApp'],['Cada servicio en una tarjeta con su botón']],
+ ['S6','Asesoría legal','/servicios/asesoria-legal','Subpágina con 2 secciones ancladas',['Posesión efectiva','Declaración juramentada','Trámites en Registro Civil y camposanto'],['Solicitar asesoría'],['Formulario de asesoría con asunto ya elegido']],
+ ['E','Servicio a extranjeros','/extranjeros · /en/foreigners','Página bilingüe (ES / EN)',['Selector de idioma','Hero bilingüe','8 servicios: asesoría bilingüe, cremación, trámites nacionales y consulares, permisos y traslados internacionales, asesoría legal','Plan para expatriados','Contacto bilingüe'],['Español / English','Talk to a bilingual advisor','Get a quote'],['Cambio de idioma sin recargar','Versión en inglés indexable en Google']],
+ ['O','Obituarios','/obituarios','Listado',['Buscador por nombre','Listado de obituarios recientes','Vista del obituario seleccionado'],['Buscar','Ver obituario'],['Tipo de contenido propio: Memopaz publica obituarios sin límite']],
+ ['O1','Obituario individual','/obituarios/nombre-apellido','Plantilla dinámica',['Nombre, fechas y foto','Datos de velación, fecha y destino final','Mensaje de la familia','Condolencias publicadas','Formulario de condolencia'],['Enviar condolencia','Compartir en Facebook','Compartir por WhatsApp'],['Condolencias moderadas antes de publicarse','Se genera sola al crear cada obituario']],
+ ['C','Cotizador','/cotizador','Página interactiva',['Servicio funerario: 4 tipos de velación','Extras: flores, parte mortuorio, música, eucaristía, fotografía con cuadro','Consulta del auxilio funeral IESS','Planes prepagados: individual, familias, corporativo y expatriados','Resumen con total'],['Enviar por WhatsApp','Quiero este plan'],['Total animado en tiempo real','Mensaje de WhatsApp con el detalle','Precios editables desde el panel']],
+ ['D','Apoyo al duelo','/apoyo-al-duelo','Página',['Presentación','Próximos talleres (con fecha)','Ayuda psicológica: formulario confidencial','Artículos relacionados del blog'],['Inscribirme','Solicitar contacto'],['Talleres como tipo de contenido: se publican con fecha y se ocultan al pasar']],
+ ['B','Blog','/blog','Listado',['Filtros por categoría: velación, cremación, duelo, trámites','Tarjetas de artículos'],['Leer artículo','Filtros de categoría'],['Filtrado sin recargar']],
+ ['B1','Artículo del blog','/blog/titulo-del-articulo','Plantilla dinámica',['Título, fecha y foto','Contenido','Compartir','Llamado a contactar o cotizar','Artículos relacionados'],['Compartir','Cotizar un servicio'],['Pensado para posicionar en Google']],
+ ['K','Contacto','/contacto','Página',['Botones de WhatsApp y llamada','Formulario con asunto','Redes sociales','Mapa'],['WhatsApp','Llamar','Enviar','Facebook · Instagram · TikTok'],['El asunto define a qué correo llega, si se usan varios']],
+ ['L','Política de privacidad','/politica-de-privacidad','Página legal',['Tratamiento de datos de los formularios (Ley Orgánica de Protección de Datos Personales)'],['—'],['Texto aprobado por Memopaz']]
+];
+$('#pages').innerHTML=PAGES.map(([c,t,u,k,sec,btn,fn],i)=>`<details class="pg"${i?'':' open'}><summary><span class="code">${c}</span><span><h3>${t}</h3><small>${k} · ${u}</small></span></summary><div class="body"><div><h5>Secciones</h5>${UL(sec)}</div><div><h5>Botones</h5>${B(btn)}</div><div><h5>Funciones</h5>${UL(fn)}</div></div></details>`).join('');
+
+const BTN=[
+ ['Emergencia 24/7','Cabecera de todas las páginas','Abre contacto; en celular llama directo'],
+ ['WhatsApp flotante','Esquina de todas las páginas','Abre WhatsApp con un mensaje ya escrito'],
+ ['Llamar ahora','Barra superior, contacto, S1','Llamada directa al teléfono 24/7'],
+ ['Necesito ayuda ahora','Hero de inicio','Lleva a contacto inmediato'],
+ ['Cotizar un servicio / Cotizar este servicio','Inicio, servicios, S2, S3','Abre el cotizador (con el servicio elegido)'],
+ ['Cotizar mi plan / Quiero este plan','Inicio, S4, cotizador','Abre planes prepagados y envía a WhatsApp'],
+ ['Enviar por WhatsApp','Cotizador','Envía el resumen y total de la cotización'],
+ ['Español / English','Extranjeros','Cambia el idioma de la página'],
+ ['Enviar condolencia','Obituario individual','Envía el mensaje a moderación'],
+ ['Compartir en Facebook / WhatsApp','Obituario, blog','Comparte el enlace en redes'],
+ ['Inscribirme / Solicitar contacto','Apoyo al duelo','Envía el formulario al correo definido'],
+ ['Solicitar asesoría','S6 Asesoría legal','Formulario con asunto “Asesoría legal”'],
+ ['Cómo llegar','Nosotros, contacto','Abre la ubicación en Google Maps'],
+ ['Facebook · Instagram · TikTok','Pie y contacto','Abre las redes de Memopaz']
+];
+$('#btnTable').innerHTML='<tr><th>BOTÓN</th><th>DÓNDE</th><th>QUÉ HACE</th></tr>'+BTN.map(r=>`<tr><td><span class="btnchip">${r[0]}</span></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const FORMS=[
+ ['Contacto','Nombre, teléfono, asunto, mensaje','Correo de formularios (por definir)'],
+ ['Ayuda psicológica','Nombre, teléfono, mensaje opcional','Correo de formularios o del área de duelo'],
+ ['Inscripción a talleres','Nombre, teléfono, taller','Correo de formularios'],
+ ['Asesoría legal','Nombre, teléfono, trámite','Correo de formularios'],
+ ['Condolencias','Nombre, mensaje','Panel de WordPress (moderación) + aviso por correo'],
+ ['Cotizador y planes','Selección del cliente','WhatsApp de Memopaz con el detalle']
+];
+$('#formTable').innerHTML='<tr><th>FORMULARIO</th><th>CAMPOS</th><th>LLEGA A</th></tr>'+FORMS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const FEAT=[
+ ['Emergencia siempre a mano','Llamada y WhatsApp fijos en todas las páginas, con un aviso animado de atención inmediata.','clock'],
+ ['Cotizador interactivo','El total se actualiza al elegir servicio y extras, consulta el auxilio del IESS y envía el resumen por WhatsApp.','calc'],
+ ['Obituarios con condolencias','Cada obituario tiene su página, mensajes moderados y botones para compartir.','flower'],
+ ['Página bilingüe','Servicio a extranjeros y plan para expatriados en español e inglés.','globe'],
+ ['Menús con submenús','Desplegables suaves en computador y menú plegable en celular.','doc'],
+ ['Animaciones serenas','Entradas al hacer scroll, ilustraciones que se mueven lento, pestañas y acordeones.','leaf']
+];
+$('#features').innerHTML=FEAT.map(([t,d,i])=>`<div class="card c-papel rv">${ic(i)}<h3 class="d-sm" style="margin-bottom:8px">${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('');
+const SW=[['#56000d','Vino Memopaz','Botones y títulos'],['#f5f0ee','Piedra clara','Hero y tarjetas'],['#ecdfdc','Rosa ceniza','Secciones'],['#dfc9c5','Malva','Paneles destacados'],['#dcdcdb','Gris plata','Contrapunto'],['#fdfbfa','Papel','Fondo']];
+$('#swatches').innerHTML=SW.map(([c,n,r])=>`<div><i style="background:${c}"></i><small><b>${n}</b><br>${c}<br>${r}</small></div>`).join('');
+
+const TECH=[
+ ['Hosting','server','Por confirmar',['¿Memopaz ya tiene hosting? Si no, recomendamos uno con cPanel.','PHP 8.1 o superior (ideal 8.2 / 8.3)','MySQL 5.7+ o MariaDB 10.4+ (1 base de datos)','5 GB de espacio SSD o más (fotos de obituarios y blog)','Certificado SSL gratuito (AutoSSL / Let’s Encrypt)','Copias de seguridad automáticas','Límite de envío de correos: 100 por hora o más','Acceso cPanel para instalar y entregar el sitio']],
+ ['Dominio','globe','Por confirmar',['¿Ya existe un dominio? Opciones: memopaz.com o memopaz.com.ec','Debe quedar a nombre de Memopaz, con acceso del cliente','Renovación anual a cargo del cliente','Apuntar los DNS al hosting (lo hacemos nosotros)','Versión en inglés en /en/ del mismo dominio (sin dominio extra)']],
+ ['Correo para formularios y landings','mail','Pendiente de definir',['Definir la cuenta que recibe contactos, cotizaciones y solicitudes (ej. info@ o contacto@ del dominio)','Definir quién la revisa y en qué horario','Opcional: una segunda cuenta para planes y landings de campañas','Envío autenticado (SMTP) para que no caiga en spam','Registros SPF, DKIM y DMARC en el dominio','Correo de respaldo por si la cuenta principal falla']]
+];
+$('#tech').innerHTML=TECH.map(([t,i,s,l],n)=>`<div class="card ${['c-plata','c-rosa','c-malva'][n]}">${ic(i)}<div class="status"><h3 class="d-sm">${t}</h3></div><div style="margin:-6px 0 14px"><span class="chip">${s}</span></div><ul class="list small">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#stack1').innerHTML=['WordPress con tema a medida (sin plantillas de terceros)','Campos editables con ACF gratuito: textos, fotos, precios y “mostrar / ocultar” por sección','Ajustes del sitio: teléfono, WhatsApp, correo, redes y colores en un solo lugar','Tipos de contenido: obituarios, talleres y blog'].map(x=>`<li>${x}</li>`).join('');
+$('#stack2').innerHTML=['SEO: títulos, descripciones, sitemap y Google Search Console','Seguridad: antispam, protección de formularios y actualizaciones','Caché para que cargue rápido en celular','Copias de seguridad programadas'].map(x=>`<li>${x}</li>`).join('');
+
+$('#incl').innerHTML=['Diseño a medida con los colores de Memopaz, adaptable a celular, tablet y computador','Desarrollo de las 17 páginas (incluida la versión en inglés de extranjeros) y 2 plantillas dinámicas','9 menús con 4 submenús, menú de pie y barra 24/7','Cotizador de servicios y planes con envío a WhatsApp y consulta de auxilio IESS','Obituarios con condolencias moderadas y botones para compartir','Blog con categorías y 3 artículos iniciales cargados con los textos de Memopaz','Sección bilingüe (español / inglés) para extranjeros','6 formularios conectados al correo que se defina','Botón flotante de WhatsApp y enlaces a redes sociales','SEO básico, Google Search Console y mapa de Google','Instalación en el hosting, SSL y configuración del correo de envío','Capacitación de 1 hora y guía corta en PDF','30 días de soporte técnico después de la publicación'].map(x=>`<li>${x}</li>`).join('');
+$('#excl').innerHTML=['Hosting, dominio y cuentas de correo','Traducción al inglés del resto del sitio','Pagos en línea o pasarela de pago para los planes','Sesión de fotos o video de las instalaciones','Redacción de textos y artículos del blog','Campañas de publicidad pagada y manejo de redes','Mantenimiento mensual después de los 30 días de soporte'].map(x=>`<li>${x}</li>`).join('');
+const PEND=[['Datos de contacto','Número de WhatsApp y teléfono 24/7, dirección, horario y enlaces a redes sociales.','users'],['Precios del cotizador','Valores de los 4 servicios de velación, extras y cuotas de los planes, incluido el de expatriados.','calc'],['Textos','Reseña histórica, detalle de cada servicio y plan, y texto de la política de privacidad.','doc'],['Fotos','Instalaciones, personal y logotipo en alta calidad (vector o PNG).','home'],['Apoyo al duelo','Talleres con fechas y el profesional o contacto para ayuda psicológica.','heart'],['Accesos','Hosting, dominio y la cuenta de correo, cuando estén confirmados.','server']];
+$('#pend').innerHTML=PEND.map(([t,d,i],n)=>`<div class="card ${SURF[n%4]} rv">${ic(i)}<h3 class="d-sm" style="margin-bottom:8px">${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('');
+const STEPS=[['Semana 1',0,25,'Ajuste del prototipo y aprobación'],['Semana 2',25,25,'Tema, menús y páginas'],['Semana 3',50,25,'Cotizador, obituarios, blog y bilingüe'],['Semana 4',75,25,'Contenido, pruebas y publicación']];
+$('#steps').innerHTML=STEPS.map(([w,s,l,t],n)=>`<div class="step rv"><span class="small"><b>${w}</b></span><div class="bar" style="margin-left:${s}%;width:${l}%;background:var(--${['piedra','rosa','malva','plata'][n]})" title="${t}">${t}</div></div>`).join('');
+$('#mocks').innerHTML=VIEWS.map(([k,l],n)=>`<a class="card ${SURF[n%4]} lift mk" href="#${k}"><div class="thumb" style="background:var(--${['malva','plata','piedra','rosa'][n%4]})"><i></i><i></i><i></i></div><div class="txt"><span class="small muted">Mockup ${n+1}</span><h3 class="d-sm">${l}</h3><span class="small">Abrir →</span></div></a>`).join('');
+
+/* ---------- sitio ---------- */
+$('#svcTabs').innerHTML=Object.entries(SVC).map(([k,s])=>`<button class="pill pill--line" data-s="${k}">${s.t}</button>`).join('');
 function setSvc(k){
-  if(!SVC[k])k='funerarios';
+  if(!SVC[k])k='emergencia';
   $$('#svcTabs .pill').forEach(b=>b.classList.toggle('on',b.dataset.s===k));
-  const it=SVC[k].items;
-  $('#svcBody').innerHTML=`<div class="grid ${it.length>3?'g3':'g3'}">${it.map(([t,d,i],n)=>`<div class="card ${['c-mint','c-sage','c-lime'][n%3]} lift" style="animation:fade .5s var(--ease) ${n*.06}s both">${ic(i)}<h3 class="d-sm" style="margin-bottom:8px">${t}</h3>${d?`<p class="small" style="margin:0 0 14px">${d}</p>`:''}<a href="#cotizador" class="small">Consultar</a></div>`).join('')}</div>`;
+  const s=SVC[k];
+  $('#svcBody').innerHTML=`<div class="grid g2" style="animation:fade .5s var(--ease)"><div class="card c-malva">${ic(s.i)}<span class="eyebrow">Subpágina</span><h2 class="d-lg">${s.full}</h2><p class="lead" style="margin-top:14px">${s.d}</p><div class="btns">${s.b.map((x,i)=>`<a class="btn${i?' btn--ghost':''}" href="${/Cotizar/.test(x)?'#cotizador':'#contacto'}"${/plan/.test(x)?' data-tab="planes"':''}>${x}</a>`).join('')}</div></div><div class="card c-piedra"><span class="eyebrow">Qué incluye</span><ul class="list">${s.inc.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note" style="margin-top:14px">Detalle a confirmar con Memopaz.</p></div></div>`;
 }
 $('#svcTabs').onclick=e=>{const b=e.target.closest('[data-s]');if(b)setSvc(b.dataset.s)};
-setSvc('funerarios');
 
-$('#homeSvc').innerHTML=[['Emergencia 24/7','En sala o a domicilio, a cualquier hora.','clock'],['Velación completa','Con cuerpo presente, todo incluido.','leaf'],['Cremación','Cuerpos y restos exhumados.','flame'],['Repatriación','Traslados nacionales e internacionales.','plane']].map(([t,d,i],n)=>`<a href="#servicios" class="card ${['c-lime','c-mint','c-sage','c-slate'][n]} lift rv" style="text-decoration:none;color:inherit;transition-delay:${n*.08}s">${ic(i)}<h3 class="d-sm">${t}</h3><p class="small" style="margin:6px 0 0">${d}</p></a>`).join('');
-$('#homePlans').innerHTML=[['Plan individual','$9'],['Plan familias','$15'],['Plan corporativo','desde $4 por persona']].map(([t,p])=>`<div class="card c-paper row" style="padding:21px 28px"><span class="d-sm" style="color:var(--ink)">${t}</span><b style="font:300 28px var(--serif);color:var(--ink)">${p}<span class="small">${p.startsWith('desde')?'':'/mes'}</span></b></div>`).join('')+'<p class="note" style="margin:0">Cuotas de ejemplo</p>';
-
-const FAQ=[
- ['¿Qué hago si un familiar fallece en casa?','Llámenos o escríbanos por WhatsApp a cualquier hora. Le guiamos en los primeros pasos, coordinamos el certificado de defunción y trasladamos al ser querido con todo el cuidado.'],
- ['¿Puedo recibir el auxilio funeral del IESS?','Si la persona fallecida era afiliada, jubilada o pensionista, la familia podría tener derecho al auxilio de funerales. Le asesoramos en el trámite sin costo.'],
- ['¿Cuánto cuesta un servicio con cremación?','Use nuestro cotizador para conocer un valor aproximado al instante. Un asesor le confirma el valor final por WhatsApp.'],
- ['¿Atienden a familias extranjeras?','Sí. Ofrecemos asesoría bilingüe, trámites consulares y traslados internacionales de cuerpos y cenizas.']
-];
+$('#homeSvc').innerHTML=[['Emergencia 24/7','En sala o a domicilio, a cualquier hora.','clock','emergencia'],['Velación completa','Con cuerpo presente, todo incluido.','leaf','cuerpo'],['Cremación','Cuerpos y restos exhumados.','flame','cremacion'],['Repatriación','Traslados nacionales e internacionales.','plane','otros']].map(([t,d,i,k],n)=>`<a href="#servicios" data-tab="${k}" class="card ${SURF[n]} lift rv" style="text-decoration:none;color:inherit;transition-delay:${n*.08}s">${ic(i)}<h3 class="d-sm">${t}</h3><p class="small" style="margin:6px 0 0">${d}</p></a>`).join('');
+$('#homePlans').innerHTML=[['Plan individual','$9'],['Plan familias','$15'],['Plan corporativo','desde $4 por persona']].map(([t,p])=>`<div class="card c-papel row" style="padding:21px 28px"><span class="d-sm" style="color:var(--vino)">${t}</span><b style="font:300 28px var(--serif);color:var(--vino)">${p}<span class="small">${p.startsWith('desde')?'':'/mes'}</span></b></div>`).join('')+'<p class="note" style="margin:0">Cuotas de ejemplo</p>';
+const FAQ=[['¿Qué hago si un familiar fallece en casa?','Llámenos o escríbanos por WhatsApp a cualquier hora. Le guiamos en los primeros pasos, coordinamos el certificado de defunción y trasladamos al ser querido con todo el cuidado.'],['¿Puedo recibir el auxilio funeral del IESS?','Si la persona fallecida era afiliada, jubilada o pensionista, la familia podría tener derecho al auxilio de funerales. Le asesoramos en el trámite sin costo.'],['¿Cuánto cuesta un servicio con cremación?','Use nuestro cotizador para conocer un valor aproximado al instante. Un asesor le confirma el valor final por WhatsApp.'],['¿Atienden a familias extranjeras?','Sí. Ofrecemos asesoría bilingüe, trámites consulares y traslados internacionales de cuerpos y cenizas.']];
 $('#faq').innerHTML=FAQ.map(([q,a],n)=>`<details ${n?'':'open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('#timeline').innerHTML=[['Fundación','Año y origen de Memopaz'],['Primeras salas','Apertura de instalaciones'],['Cremación','Incorporación del servicio'],['Hoy','Atención 24/7 y planes prepagados']].map(([t,d],n)=>`<div class="card ${SURF[n]} rv" style="transition-delay:${n*.1}s"><div class="big" style="font-size:40px">····</div><h3 class="d-sm" style="margin-top:10px">${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('');
+$('#team').innerHTML=['Asesoría','Salas','Traslados','Duelo'].map(t=>`<div style="text-align:center"><div class="av" style="background:var(--papel);margin:0 auto 6px">${t[0]}</div><span class="small">${t}</span></div>`).join('');
 
-$('#timeline').innerHTML=[['Fundación','Año y origen de Memopaz'],['Primeras salas','Apertura de instalaciones'],['Cremación','Incorporación del servicio'],['Hoy','Atención 24/7 y planes prepagados']].map(([t,d],n)=>`<div class="card ${['c-lime','c-mint','c-sage','c-slate'][n]} rv" style="transition-delay:${n*.1}s"><div class="big" style="font-size:40px">····</div><h3 class="d-sm" style="margin-top:10px">${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('');
-$('#team').innerHTML=['Asesoría','Salas','Traslados','Duelo'].map(t=>`<div style="text-align:center"><div class="av" style="background:var(--paper);margin:0 auto 6px">${t[0]}</div><span class="small">${t}</span></div>`).join('');
-
-/* extranjeros bilingüe */
 const T={
- es:{e_eye:'Servicio a extranjeros',e_h:'Lejos de casa, no está solo',e_p:'Le acompañamos en su idioma con todos los trámites nacionales y consulares, y el traslado de su ser querido a su país de origen.',e_cta:'Hablar con un asesor bilingüe',e_s_eye:'Qué incluye',e_plan_eye:'Plan para expatriados',e_plan_h:'Tranquilidad para quienes viven lejos de su país',e_plan_p:'Un plan prepagado pensado para extranjeros residentes, con repatriación incluida.',e_plan_cta:'Cotizar el plan',
-  list:['Asesoría personalizada bilingüe','Cremación','Trámites legales nacionales','Trámites consulares','Permisos de traslado internacional','Traslado internacional de cuerpos y cenizas','Asesoría legal','Plan para expatriados']},
- en:{e_eye:'Service for foreigners',e_h:'Far from home, you are not alone',e_p:'We guide you in your language through every local and consular procedure, and the repatriation of your loved one to their home country.',e_cta:'Talk to a bilingual advisor',e_s_eye:'What is included',e_plan_eye:'Expat plan',e_plan_h:'Peace of mind for those living abroad',e_plan_p:'A prepaid plan designed for foreign residents, repatriation included.',e_plan_cta:'Get a quote',
-  list:['Personal bilingual guidance','Cremation','Local legal procedures','Consular procedures','International transfer permits','International transfer of remains and ashes','Legal advice','Expat plan']}
+ es:{e_eye:'Servicio a extranjeros',e_h:'Lejos de casa, no está solo',e_p:'Le acompañamos en su idioma con todos los trámites nacionales y consulares, y el traslado de su ser querido a su país de origen.',e_cta:'Hablar con un asesor bilingüe',e_s_eye:'Qué incluye',e_plan_eye:'Plan para expatriados',e_plan_h:'Tranquilidad para quienes viven lejos de su país',e_plan_p:'Un plan prepagado pensado para extranjeros residentes, con repatriación incluida.',e_plan_cta:'Cotizar el plan',list:['Asesoría personalizada bilingüe','Cremación','Trámites legales nacionales','Trámites consulares','Permisos de traslado internacional','Traslado internacional de cuerpos y cenizas','Asesoría legal','Plan para expatriados']},
+ en:{e_eye:'Service for foreigners',e_h:'Far from home, you are not alone',e_p:'We guide you in your language through every local and consular procedure, and the repatriation of your loved one to their home country.',e_cta:'Talk to a bilingual advisor',e_s_eye:'What is included',e_plan_eye:'Expat plan',e_plan_h:'Peace of mind for those living abroad',e_plan_p:'A prepaid plan designed for foreign residents, repatriation included.',e_plan_cta:'Get a quote',list:['Personal bilingual guidance','Cremation','Local legal procedures','Consular procedures','International transfer permits','International transfer of remains and ashes','Legal advice','Expat plan']}
 };
 const EXI=['chat','flame','doc','globe','shield','plane','scale','users'];
 function setLang(l){
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
   $$('[data-t]').forEach(el=>el.textContent=T[l][el.dataset.t]);
-  $('#extList').innerHTML=T[l].list.map((x,n)=>`<div class="card ${['c-lime','c-mint','c-sage','c-slate'][n%4]}" style="animation:fade .5s var(--ease) ${n*.05}s both">${ic(EXI[n])}<h3 class="d-sm">${x}</h3></div>`).join('');
+  $('#extList').innerHTML=T[l].list.map((x,n)=>`<div class="card ${SURF[n%4]}" style="animation:fade .5s var(--ease) ${n*.05}s both">${ic(EXI[n])}<h3 class="d-sm">${x}</h3></div>`).join('');
 }
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang('es');
 
-/* obituarios */
 const OB=[
  {n:'Elena María Ríos Vega',y:'1941 – 2026',s:'Sala Los Olivos',v:'Lunes 15 de diciembre, 10:00',d:'Inhumación en el camposanto, 15:00',m:[['Familia Andrade','Nuestro más sentido pésame. Doña Elena siempre será recordada con cariño.']]},
  {n:'Jorge Luis Paredes Mora',y:'1958 – 2026',s:'Sala Los Cedros',v:'Domingo 14 de diciembre, 16:00',d:'Cremación, ceremonia íntima',m:[]},
@@ -812,17 +871,16 @@ const OB=[
 const ini=n=>n.split(' ').filter((_,i)=>i!==1).slice(0,2).map(x=>x[0]).join('');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur=0;
-function obCard(o,i,cls){return `<button class="card ${cls} obit lift" data-o="${i}"><span class="av">${ini(o.n)}</span><span><span class="d-sm" style="display:block;color:var(--ink)">${o.n}</span><span class="small muted">${o.y} · ${o.s}</span></span></button>`}
-$('#homeObits').innerHTML=OB.slice(0,3).map((o,i)=>`<a href="#obituarios" class="card c-mint lift rv" data-goob="${i}" style="text-decoration:none;color:inherit;transition-delay:${i*.08}s"><span class="av" style="background:var(--paper)">${ini(o.n)}</span><h3 class="d-sm" style="margin-top:14px">${o.n}</h3><p class="small muted" style="margin:0">${o.y}</p><p class="small" style="margin:8px 0 0">${o.v}</p></a>`).join('');
+$('#homeObits').innerHTML=OB.slice(0,3).map((o,i)=>`<a href="#obituarios" class="card c-rosa lift rv" data-goob="${i}" style="text-decoration:none;color:inherit;transition-delay:${i*.08}s"><span class="av" style="background:var(--papel)">${ini(o.n)}</span><h3 class="d-sm" style="margin-top:14px">${o.n}</h3><p class="small muted" style="margin:0">${o.y}</p><p class="small" style="margin:8px 0 0">${o.v}</p></a>`).join('');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-goob]');if(a){cur=+a.dataset.goob;renderOb()}});
 function renderOb(){
   const q=($('#obSearch').value||'').toLowerCase();
-  $('#obList').innerHTML=OB.map((o,i)=>o.n.toLowerCase().includes(q)?obCard(o,i,i===cur?'c-sage':'c-mint'):'').join('')||'<p>No hay resultados.</p>';
+  $('#obList').innerHTML=OB.map((o,i)=>o.n.toLowerCase().includes(q)?`<button class="card ${i===cur?'c-malva':'c-rosa'} obit lift" data-o="${i}"><span class="av">${ini(o.n)}</span><span><span class="d-sm" style="display:block;color:var(--vino)">${o.n}</span><span class="small muted">${o.y} · ${o.s}</span></span></button>`:'').join('')||'<p>No hay resultados.</p>';
   const o=OB[cur];
   $('#obDetail').innerHTML=`<span class="eyebrow">En memoria de</span><h2 class="d-md">${o.n}</h2><p class="muted">${o.y}</p>
-   <div class="card c-paper" style="padding:21px;margin:14px 0"><div class="sum"><div><span>Velación</span><span>${o.s}</span></div><div><span>Fecha</span><span>${o.v}</span></div><div style="border:0"><span>Destino</span><span>${o.d}</span></div></div></div>
+   <div class="card c-papel" style="padding:21px;margin:14px 0"><div class="sum"><div><span>Velación</span><span>${o.s}</span></div><div><span>Fecha</span><span>${o.v}</span></div><div style="border:0"><span>Destino</span><span>${o.d}</span></div></div></div>
    <div class="row" style="justify-content:flex-start;margin-bottom:21px"><span class="pill">Compartir en Facebook</span><span class="pill">Compartir por WhatsApp</span></div>
-   <span class="eyebrow">Condolencias (${o.m.length})</span><div id="msgs">${o.m.map(([a,t])=>`<div class="msg"><b>${esc(a)}</b><p class="small" style="margin:4px 0 0">${esc(t)}</p></div>`).join('')}</div>
+   <span class="eyebrow">Condolencias (${o.m.length})</span><div>${o.m.map(([a,t])=>`<div class="msg"><b>${esc(a)}</b><p class="small" style="margin:4px 0 0">${esc(t)}</p></div>`).join('')}</div>
    <form id="condo" style="margin-top:14px"><label>Su nombre<input id="cN" required></label><label>Mensaje de condolencia<textarea id="cM" required></textarea></label><button class="btn">Enviar condolencia</button></form>`;
 }
 $('#obSearch').oninput=renderOb;
@@ -830,13 +888,12 @@ $('#obList').onclick=e=>{const b=e.target.closest('[data-o]');if(b){cur=+b.datas
 $('#obDetail').addEventListener('submit',e=>{e.preventDefault();OB[cur].m.push([$('#cN').value.trim(),$('#cM').value.trim()]);renderOb()});
 renderOb();
 
-/* cotizador */
 const QT=[['Velación completa en sala, cuerpo presente',1450],['Velación completa en sala, con cremación',1650],['Velación en domicilio, cuerpo presente',950],['Velación en domicilio, con cremación',1150]];
 const QX=[['Arreglos florales',80],['Parte mortuorio',40],['Acompañamiento musical',120],['Eucaristía',60],['Fotografía con cuadro',45]];
 $('#qType').innerHTML=QT.map(([t,p],i)=>`<label class="opt"><input type="radio" name="qt" value="${i}" ${i?'':'checked'}>${t}<span class="p">${money(p)}</span></label>`).join('');
 $('#qExtras').innerHTML=QX.map(([t,p],i)=>`<label class="opt"><input type="checkbox" value="${i}">${t}<span class="p">+${money(p)}</span></label>`).join('');
 let shown=0;
-function anim(el,to){const from=shown;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/450);el.textContent=money(Math.round(from+(to-from)*(1-(1-k)**3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);shown=to}
+function anim(el,to){const from=shown,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/450);el.textContent=money(Math.round(from+(to-from)*(1-(1-k)**3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);shown=to}
 const WA='https://wa.me/593999000000?text=';
 function calc(){
   const t=QT[+$('input[name=qt]:checked').value];
@@ -846,11 +903,9 @@ function calc(){
   const tot=t[1]+ex.reduce((a,x)=>a+x[1],0);
   anim($('#qTotal'),tot);
   $('#qSum').innerHTML=[t,...ex].map(([a,b])=>`<div><span>${a}</span><span>${money(b)}</span></div>`).join('')+(iess?'<div><span>Auxilio IESS</span><span>A validar</span></div>':'');
-  const txt=`Hola Memopaz, quisiera una cotización: ${t[0]}${ex.length?' + '+ex.map(x=>x[0]).join(', '):''}. Total aproximado ${money(tot)}.${iess?' La persona era afiliada al IESS.':''}`;
-  $('#qWa').href=WA+encodeURIComponent(txt);
+  $('#qWa').href=WA+encodeURIComponent(`Hola Memopaz, quisiera una cotización: ${t[0]}${ex.length?' + '+ex.map(x=>x[0]).join(', '):''}. Total aproximado ${money(tot)}.${iess?' La persona era afiliada al IESS.':''}`);
 }
 $('#qServicio').addEventListener('change',calc);calc();
-
 const PL=[['Plan individual',9,0,'Cobertura completa para una persona.'],['Plan familias',15,2,'Incluye hasta 6 personas; cada adicional suma $2.'],['Plan corporativo',4,4,'Valor por colaborador, mínimo 10 personas.'],['Plan para expatriados',19,0,'Incluye repatriación. Atención en inglés.']];
 $('#pType').innerHTML=PL.map(([t,p],i)=>`<label class="opt"><input type="radio" name="pl" value="${i}" ${i?'':'checked'}>${t}<span class="p">desde ${money(p)}</span></label>`).join('');
 function plan(){
@@ -867,19 +922,16 @@ $('#qPlanes').addEventListener('input',plan);plan();
 function setQt(k){k=k==='planes'?'planes':'servicio';$$('[data-qt]').forEach(b=>b.classList.toggle('on',b.dataset.qt===k));$('#qServicio').hidden=k!=='servicio';$('#qPlanes').hidden=k!=='planes'}
 $$('[data-qt]').forEach(b=>b.onclick=()=>setQt(b.dataset.qt));
 
-/* talleres y blog */
-$('#talleres').innerHTML=[['Taller','Hablar del duelo en familia','Sábado 10 de enero · 10:00'],['Grupo de apoyo','Perder a un padre o una madre','Jueves 15 de enero · 18:30'],['Charla','Acompañar el duelo de los niños','Sábado 24 de enero · 10:00']].map(([k,t,f],n)=>`<div class="card ${['c-mint','c-sage','c-lime'][n]} lift rv"><span class="pill">${k}</span><h3 class="d-sm" style="margin:14px 0 6px">${t}</h3><p class="small muted">${f}</p><a href="#duelo" class="small">Inscribirme</a></div>`).join('');
+$('#talleres').innerHTML=[['Taller','Hablar del duelo en familia','Sábado 10 de enero · 10:00'],['Grupo de apoyo','Perder a un padre o una madre','Jueves 15 de enero · 18:30'],['Charla','Acompañar el duelo de los niños','Sábado 24 de enero · 10:00']].map(([k,t,f],n)=>`<div class="card ${SURF[n]} lift rv"><span class="pill">${k}</span><h3 class="d-sm" style="margin:14px 0 6px">${t}</h3><p class="small muted">${f}</p><a href="#duelo" class="small">Inscribirme</a></div>`).join('');
 const BL=[['Velación','Cómo organizar una velación en casa'],['Cremación','Cremación o inhumación: qué considerar'],['Duelo','Las etapas del duelo y cómo acompañarlas'],['Trámites','Qué es la posesión efectiva y cuándo se hace'],['Trámites','Auxilio de funerales del IESS: requisitos'],['Duelo','Palabras de consuelo para una condolencia']];
 const cats=['Todos',...new Set(BL.map(b=>b[0]))];
 $('#blogTabs').innerHTML=cats.map((c,i)=>`<button class="pill pill--line ${i?'':'on'}" data-b="${c}">${c}</button>`).join('');
-function blog(c){$$('#blogTabs .pill').forEach(b=>b.classList.toggle('on',b.dataset.b===c));$('#blogList').innerHTML=BL.filter(b=>c==='Todos'||b[0]===c).map(([k,t],n)=>`<article class="card c-mint lift" style="padding:0;overflow:hidden;animation:fade .5s var(--ease) ${n*.05}s both"><div class="ph" style="border-radius:0;min-height:170px;background:${['var(--sage)','var(--slate)','var(--lime)'][n%3]}"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid meet" style="opacity:.6"><use href="#branch"/></svg></div><div style="padding:28px"><span class="pill">${k}</span><h3 class="d-sm" style="margin-top:14px">${t}</h3><a href="#blog" class="small">Leer artículo</a></div></article>`).join('')}
+function blog(c){$$('#blogTabs .pill').forEach(b=>b.classList.toggle('on',b.dataset.b===c));$('#blogList').innerHTML=BL.filter(b=>c==='Todos'||b[0]===c).map(([k,t],n)=>`<article class="card c-rosa lift" style="padding:0;overflow:hidden;animation:fade .5s var(--ease) ${n*.05}s both"><div class="ph" style="border-radius:0;min-height:170px;background:var(--${['malva','plata','piedra'][n%3]})"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" style="opacity:.45"><use href="#hills"/></svg></div><div style="padding:28px"><span class="pill">${k}</span><h3 class="d-sm" style="margin-top:14px">${t}</h3><a href="#blog" class="small">Leer artículo</a></div></article>`).join('')}
 $('#blogTabs').onclick=e=>{const b=e.target.closest('[data-b]');if(b)blog(b.dataset.b)};blog('Todos');
-
 $$('.fakeform').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').hidden=false;f.querySelector('button').disabled=true}));
 
 route();
 
-/* comentarios por bloque */
 $$('[data-c]').forEach(el=>{const b=document.createElement('button');b.type='button';b.className='cbtn';b.textContent='Comentar '+el.dataset.c;el.appendChild(b)});
 (async()=>{
   try{
